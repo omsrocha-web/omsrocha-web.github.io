@@ -1,37 +1,40 @@
 (() => {
-  const languageButtons = document.querySelectorAll('.language-button');
-  const translatable = document.querySelectorAll('[data-en][data-es]');
-  const menuToggle = document.querySelector('.menu-toggle');
+  const buttons = document.querySelectorAll('.language-button');
+  const translated = document.querySelectorAll('[data-en][data-es]');
+  const toggle = document.querySelector('.menu-toggle');
   const nav = document.querySelector('.primary-nav');
 
   function setLanguage(language) {
     document.documentElement.lang = language;
-    translatable.forEach((element) => {
-      element.innerHTML = element.dataset[language];
-    });
-    languageButtons.forEach((button) => {
+    translated.forEach((element) => { element.innerHTML = element.dataset[language]; });
+    buttons.forEach((button) => {
       const active = button.dataset.language === language;
       button.classList.toggle('is-active', active);
       button.setAttribute('aria-pressed', String(active));
     });
-    try { localStorage.setItem('omsrocha-language', language); } catch (_) { /* Storage may be disabled. */ }
+    try { localStorage.setItem('omsrocha-language', language); } catch (_) {}
   }
 
-  languageButtons.forEach((button) => button.addEventListener('click', () => setLanguage(button.dataset.language)));
+  buttons.forEach((button) => button.addEventListener('click', () => setLanguage(button.dataset.language)));
   try {
-    const savedLanguage = localStorage.getItem('omsrocha-language');
-    if (savedLanguage === 'es' || savedLanguage === 'en') setLanguage(savedLanguage);
-  } catch (_) { /* Default to English when storage is unavailable. */ }
+    const saved = localStorage.getItem('omsrocha-language');
+    if (saved === 'en' || saved === 'es') setLanguage(saved);
+  } catch (_) {}
 
-  menuToggle.addEventListener('click', () => {
-    const isOpen = menuToggle.getAttribute('aria-expanded') === 'true';
-    menuToggle.setAttribute('aria-expanded', String(!isOpen));
-    menuToggle.setAttribute('aria-label', isOpen ? 'Open menu' : 'Close menu');
-    nav.classList.toggle('is-open', !isOpen);
-  });
-  nav.querySelectorAll('a').forEach((link) => link.addEventListener('click', () => {
-    menuToggle.setAttribute('aria-expanded', 'false');
-    menuToggle.setAttribute('aria-label', 'Open menu');
-    nav.classList.remove('is-open');
-  }));
+  if (toggle && nav) {
+    toggle.addEventListener('click', () => {
+      const open = toggle.getAttribute('aria-expanded') === 'true';
+      toggle.setAttribute('aria-expanded', String(!open));
+      toggle.setAttribute('aria-label', open ? 'Open menu' : 'Close menu');
+      nav.classList.toggle('is-open', !open);
+    });
+    nav.querySelectorAll('a').forEach((link) => link.addEventListener('click', () => {
+      toggle.setAttribute('aria-expanded', 'false');
+      toggle.setAttribute('aria-label', 'Open menu');
+      nav.classList.remove('is-open');
+    }));
+  }
+
+  const hero = document.querySelector('.hero-image');
+  if (hero) hero.addEventListener('error', () => { hero.style.display = 'none'; });
 })();
