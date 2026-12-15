@@ -7,27 +7,43 @@ html, body.home-page {
 }
 
 body.home-page {
+  position: relative;
   height: 100vh;
   height: 100dvh;
-  display: flex;
-  flex-direction: column;
 }
 
 .home-page .site-header {
-  flex: 0 0 76px;
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 20;
   height: 76px;
   min-height: 76px;
-  background: #fff;
+  background: transparent;
+  border-bottom: none;
+}
+
+/* Identical font, size, weight, and letter-spacing for OMS ROCHA and every menu link */
+.home-page .site-header .brand,
+.home-page .site-header nav a {
+  font-family: "DM Mono", monospace !important;
+  font-size: 11px !important;
+  font-weight: 400 !important;
+  line-height: 1 !important;
+  letter-spacing: 0.08em !important;
+  text-transform: uppercase !important;
+  text-decoration: none !important;
 }
 
 .home-page .home-hero {
-  position: relative;
-  flex: 1 1 auto;
+  position: fixed;
+  inset: 0;
+  z-index: 1;
   width: 100%;
-  min-height: 0;
-  height: auto;
+  height: 100%;
   overflow: hidden;
-  background: #fff;
+  background: #111;
   cursor: pointer;
 }
 
@@ -49,7 +65,6 @@ body.home-page {
 
 @media (max-width: 680px) {
   .home-page .site-header {
-    flex-basis: 68px;
     height: 68px;
     min-height: 68px;
   }
