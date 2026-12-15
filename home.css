@@ -20,6 +20,13 @@ body.home-page {
   min-height: 76px;
   background: #fff;
 }
+.home-page .site-header .brand {
+  font: inherit !important;
+  letter-spacing: inherit !important;
+  text-transform: uppercase !important;
+  text-decoration: none !important;
+  color: inherit !important;
+}
 
 .home-page .brand {
   font-family: "DM Mono", monospace;
