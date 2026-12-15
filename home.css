@@ -20,21 +20,16 @@ body.home-page {
   min-height: 76px;
   background: #fff;
 }
+
 .home-page .site-header .brand {
-  font: inherit !important;
-  letter-spacing: inherit !important;
+  font-family: "DM Mono", monospace !important;
+  font-size: 12px !important;
+  font-weight: 400 !important;
+  line-height: 1 !important;
+  letter-spacing: 0.08em !important;
   text-transform: uppercase !important;
   text-decoration: none !important;
-  color: inherit !important;
-}
-
-.home-page .brand {
-  font-family: "DM Mono", monospace;
-  font-size: 0.875rem;
-  font-weight: 400;
-  letter-spacing: 0.08em;
-  line-height: 1;
-  text-transform: uppercase;
+  color: #111 !important;
 }
 
 .home-page .home-hero {
@@ -59,11 +54,5 @@ body.home-page {
     flex-basis: 68px;
     height: 68px;
     min-height: 68px;
-  }
-
-  .home-page .brand-logo {
-    width: 130px;
-    height: 38px;
-    max-height: 38px;
   }
 }
