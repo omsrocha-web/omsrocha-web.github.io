@@ -21,17 +21,6 @@ body.home-page {
   background: #fff;
 }
 
-.home-page .site-header .brand {
-  font-family: "DM Mono", monospace !important;
-  font-size: 12px !important;
-  font-weight: 400 !important;
-  line-height: 1 !important;
-  letter-spacing: 0.08em !important;
-  text-transform: uppercase !important;
-  text-decoration: none !important;
-  color: #111 !important;
-}
-
 .home-page .home-hero {
   flex: 1 1 auto;
   width: 100%;
