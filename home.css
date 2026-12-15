@@ -1,4 +1,3 @@
-/* Landing page: fixed to the viewport with no scrollable content below the hero. */
 html, body.home-page {
   width: 100%;
   height: 100%;
@@ -22,20 +21,30 @@ body.home-page {
 }
 
 .home-page .home-hero {
+  position: relative;
   flex: 1 1 auto;
   width: 100%;
   min-height: 0;
   height: auto;
   overflow: hidden;
   background: #fff;
+  cursor: pointer;
 }
 
 .home-page .hero-image {
+  position: absolute;
+  inset: 0;
   display: block;
   width: 100%;
   height: 100%;
   object-fit: cover;
   object-position: center center;
+  opacity: 0;
+  transition: opacity 1.1s ease-in-out;
+}
+
+.home-page .hero-image.is-active {
+  opacity: 1;
 }
 
 @media (max-width: 680px) {
