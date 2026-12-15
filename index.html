@@ -32,7 +32,32 @@
     </div>
   </header>
   <main id="home-image" class="home-hero" aria-label="Home">
-    <img class="hero-image" src="oms-portada-mural.jpg" alt="" fetchpriority="high">
-  </main>
+  <img class="hero-image is-active" src="oms-portada-mural.jpg" alt="OMS Rocha mural cover">
+  <img class="hero-image" src="oms-web-port-2.jpg" alt="OMS Rocha artwork 2">
+  <img class="hero-image" src="oms-web-port-3.jpg" alt="OMS Rocha artwork 3">
+</main>
+
+<script>
+  (() => {
+    const slides = document.querySelectorAll('#home-image .hero-image');
+    if (slides.length < 2) return;
+    let current = 0;
+
+    const showNext = () => {
+      slides[current].classList.remove('is-active');
+      current = (current + 1) % slides.length;
+      slides[current].classList.add('is-active');
+    };
+
+    let timer = setInterval(showNext, 4500);
+
+    document.getElementById('home-image').addEventListener('click', () => {
+      clearInterval(timer);
+      showNext();
+      timer = setInterval(showNext, 4500);
+    });
+  })();
+</script>
+
 </body>
 </html>
