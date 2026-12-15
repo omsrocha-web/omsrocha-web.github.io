@@ -21,13 +21,13 @@ body.home-page {
   background: #fff;
 }
 
-.home-page .brand-logo {
-  display: block;
-  width: 170px;
-  height: 48px;
-  max-height: 48px;
-  object-fit: contain;
-  object-position: left center;
+.home-page .brand {
+  font-family: "DM Mono", monospace;
+  font-size: 0.875rem;
+  font-weight: 400;
+  letter-spacing: 0.08em;
+  line-height: 1;
+  text-transform: uppercase;
 }
 
 .home-page .home-hero {
