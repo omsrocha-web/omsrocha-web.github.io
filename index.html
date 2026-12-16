@@ -6,9 +6,17 @@
   <meta name="theme-color" content="#ffffff">
   <meta name="description" content="OMS Rocha — selected work and creative practice.">
   <title>OMS Rocha</title>
-  <link rel="stylesheet" href="styles.css">
-  <link rel="stylesheet" href="home.css?v=7">
+  <link rel="stylesheet" href="styles.css?v=2">
+  <link rel="stylesheet" href="home.css?v=8">
   <style>
+    @font-face {
+      font-family: 'DM Mono';
+      font-style: normal;
+      font-weight: 400;
+      font-display: swap;
+      src: url(https://gstatic.com) format('truetype');
+    }
+
     @font-face {
       font-family: 'Manrope';
       font-style: normal;
@@ -16,6 +24,7 @@
       font-display: swap;
       src: url(https://gstatic.com) format('truetype');
     }
+
     @font-face {
       font-family: 'Manrope';
       font-style: normal;
@@ -48,34 +57,114 @@
       z-index: 20 !important;
       height: 80px;
       min-height: 80px;
+      display: flex !important;
+      align-items: center !important;
+      justify-content: flex-start !important;
+      gap: 24px !important;
+      padding-left: 28px !important;
+      padding-right: 28px !important;
+      box-sizing: border-box !important;
       background: linear-gradient(to bottom, rgba(0, 0, 0, 0.35), rgba(0, 0, 0, 0)) !important;
       border-bottom: none !important;
       box-shadow: none !important;
-    }
-
-    body.home-page header.site-header nav.primary-nav {
-      gap: 24px !important;
-    }
-
-    body.home-page header.site-header a,
-    body.home-page header.site-header button,
-    body.home-page header.site-header .language-switch,
-    body.home-page header.site-header .language-switch span {
-      font-family: "Manrope", sans-serif !important;
-      font-size: 16px !important;
-      font-weight: 500 !important;
-      line-height: 1 !important;
-      letter-spacing: 0.06em !important;
-      text-transform: uppercase !important;
-      text-decoration: none !important;
-      color: #ffffff !important;
-      opacity: 1 !important;
-      text-shadow: 0 1px 6px rgba(0, 0, 0, 0.55);
+      overflow: visible !important;
     }
 
     body.home-page header.site-header a.brand {
+      margin-right: auto !important;
+      font-family: "Manrope", sans-serif !important;
+      font-size: 22px !important;
       font-weight: 700 !important;
+      line-height: 1 !important;
+      letter-spacing: 0.26em !important;
+      text-transform: uppercase !important;
+      text-decoration: none !important;
+      white-space: nowrap !important;
+      color: #ffffff !important;
+      text-shadow: 0 1px 6px rgba(0, 0, 0, 0.55);
+    }
+
+    body.home-page header.site-header nav.primary-nav {
+      margin-left: auto !important;
+      display: flex !important;
+      align-items: center !important;
+      gap: 22px !important;
+      overflow: visible !important;
+    }
+
+    body.home-page header.site-header nav.primary-nav > a,
+    body.home-page header.site-header .nav-dropdown-trigger,
+    body.home-page header.site-header .language-switch,
+    body.home-page header.site-header .language-switch button,
+    body.home-page header.site-header .language-switch span {
+      font-family: "Manrope", sans-serif !important;
+      font-size: 13px !important;
+      font-weight: 500 !important;
+      line-height: 1 !important;
+      letter-spacing: 0.12em !important;
+      text-transform: uppercase !important;
+      text-decoration: none !important;
+      white-space: nowrap !important;
+      color: #ffffff !important;
+      opacity: 1 !important;
+      background: transparent !important;
+      border: 0 !important;
+      padding: 0 !important;
+      cursor: pointer;
+      text-shadow: 0 1px 6px rgba(0, 0, 0, 0.55);
+    }
+
+    /* Transparent floating work titles list (no white box or scrollbar) */
+    body.home-page .nav-dropdown {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+    }
+
+    body.home-page .nav-dropdown-menu {
+      position: absolute;
+      top: calc(100% + 16px);
+      left: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      margin: 0;
+      padding: 0;
+      list-style: none;
+      background: transparent !important;
+      border: none !important;
+      box-shadow: none !important;
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+      transform: translateY(-4px);
+      transition: opacity 0.2s ease, transform 0.2s ease, visibility 0.2s ease;
+    }
+
+    body.home-page .nav-dropdown.is-open .nav-dropdown-menu,
+    body.home-page .nav-dropdown:hover .nav-dropdown-menu {
+      opacity: 1;
+      visibility: visible;
+      pointer-events: auto;
+      transform: translateY(0);
+    }
+
+    body.home-page .nav-dropdown-menu a {
+      font-family: "DM Mono", monospace !important;
+      font-size: 12px !important;
+      font-weight: 400 !important;
+      line-height: 1.2 !important;
       letter-spacing: 0.08em !important;
+      text-transform: none !important;
+      text-decoration: none !important;
+      white-space: nowrap !important;
+      color: #ffffff !important;
+      background: transparent !important;
+      text-shadow: 0 1px 8px rgba(0, 0, 0, 0.65);
+    }
+
+    body.home-page .nav-dropdown-menu a:hover {
+      opacity: 0.72;
     }
 
     body.home-page header.site-header .language-button.is-active {
@@ -120,13 +209,18 @@
       body.home-page header.site-header {
         height: 68px;
         min-height: 68px;
+        padding-left: 16px !important;
+        padding-right: 16px !important;
+        gap: 12px !important;
       }
 
-      body.home-page header.site-header a,
-      body.home-page header.site-header button,
-      body.home-page header.site-header .language-switch,
-      body.home-page header.site-header .language-switch span {
-        font-size: 14px !important;
+      body.home-page header.site-header a.brand {
+        font-size: 16px !important;
+        letter-spacing: 0.18em !important;
+      }
+
+      body.home-page header.site-header nav.primary-nav {
+        display: none !important;
       }
     }
   </style>
@@ -138,7 +232,16 @@
     <a class="brand" href="index.html" aria-label="OMS Rocha - Home">OMS ROCHA</a>
     <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="primary-nav" aria-label="Open menu"><span></span><span></span></button>
     <nav id="primary-nav" class="primary-nav" aria-label="Primary navigation">
-      <a href="work.html" data-en="Work" data-es="Obra">Work</a>
+      <div class="nav-dropdown">
+        <button type="button" class="nav-dropdown-trigger" aria-expanded="false" data-en="Work" data-es="Obra">Work</button>
+        <ul class="nav-dropdown-menu" aria-label="Work titles">
+          <li><a href="work.html#mural-series">Mural Series</a></li>
+          <li><a href="work.html#besser-commission">Besser Commission</a></li>
+          <li><a href="work.html#portada-1">Portada I</a></li>
+          <li><a href="work.html#portada-3">Portada III</a></li>
+          <li><a href="work.html#untitled-study">Untitled Study</a></li>
+        </ul>
+      </div>
       <a href="collabs.html" data-en="Collabs" data-es="Colaboraciones">Collabs</a>
       <a href="about.html" data-en="About" data-es="Sobre mí">About</a>
       <a href="cv.html">CV</a>
@@ -160,6 +263,24 @@
 
   <script>
     (() => {
+      const dropdown = document.querySelector('.nav-dropdown');
+      const trigger = document.querySelector('.nav-dropdown-trigger');
+
+      if (dropdown && trigger) {
+        trigger.addEventListener('click', (e) => {
+          e.stopPropagation();
+          const isOpen = dropdown.classList.toggle('is-open');
+          trigger.setAttribute('aria-expanded', String(isOpen));
+        });
+
+        document.addEventListener('click', (e) => {
+          if (!dropdown.contains(e.target)) {
+            dropdown.classList.remove('is-open');
+            trigger.setAttribute('aria-expanded', 'false');
+          }
+        });
+      }
+
       const slides = document.querySelectorAll('#home-image .hero-image');
       if (slides.length < 2) return;
       let current = 0;
@@ -181,41 +302,3 @@
   </script>
 </body>
 </html>
-``` [0.1.1]
-</Section>
-
-<Section>
-<Heading level="2">2. Match the Same Top Bar Size on Every Other Page (`styles.css`)</Heading>
-
-Open **`styles.css`**, scroll to the very bottom, and paste this block once so `work.html`, `collabs.html`, `about.html`, `cv.html`, and `contact.html` all use the exact same `16px` size (`14px` on mobile) and bold `700` `OMS ROCHA` brand while keeping dark text on their white backgrounds:
-
-```css
-header.site-header nav.primary-nav {
-  gap: 24px !important;
-}
-
-header.site-header a,
-header.site-header button,
-header.site-header .language-switch,
-header.site-header .language-switch span {
-  font-family: "Manrope", sans-serif !important;
-  font-size: 16px !important;
-  font-weight: 500 !important;
-  line-height: 1 !important;
-  letter-spacing: 0.06em !important;
-  text-transform: uppercase !important;
-}
-
-header.site-header a.brand {
-  font-weight: 700 !important;
-  letter-spacing: 0.08em !important;
-}
-
-@media (max-width: 680px) {
-  header.site-header a,
-  header.site-header button,
-  header.site-header .language-switch,
-  header.site-header .language-switch span {
-    font-size: 14px !important;
-  }
-}
