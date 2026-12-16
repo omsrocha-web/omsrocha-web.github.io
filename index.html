@@ -10,7 +10,7 @@
   <link rel="preconnect" href="https://gstatic.com" crossorigin>
   <link href="https://googleapis.com" rel="stylesheet">
   <link rel="stylesheet" href="styles.css">
-  <link rel="stylesheet" href="home.css?v=5">
+  <link rel="stylesheet" href="home.css?v=6">
   <style>
     html, body.home-page {
       width: 100%;
@@ -34,29 +34,36 @@
       left: 0 !important;
       right: 0 !important;
       z-index: 20 !important;
-      height: 84px;
-      min-height: 84px;
+      height: 88px;
+      min-height: 88px;
       background: linear-gradient(to bottom, rgba(0, 0, 0, 0.35), rgba(0, 0, 0, 0)) !important;
       border-bottom: none !important;
       box-shadow: none !important;
     }
 
+    body.home-page header.site-header nav.primary-nav {
+      gap: 28px !important;
+    }
+
     body.home-page header.site-header a,
-    body.home-page header.site-header a.brand,
     body.home-page header.site-header button,
     body.home-page header.site-header .language-switch,
     body.home-page header.site-header .language-switch span {
       font-family: "Manrope", sans-serif !important;
-      font-size: 19.5px !important;
-      font-weight: 500 !important;
+      font-size: 20px !important;
+      font-weight: 600 !important;
       line-height: 1 !important;
-      letter-spacing: 0.08em !important;
+      letter-spacing: 0.06em !important;
       text-transform: uppercase !important;
       text-decoration: none !important;
       color: #ffffff !important;
       opacity: 1 !important;
-      -webkit-font-smoothing: antialiased;
       text-shadow: 0 1px 6px rgba(0, 0, 0, 0.55);
+    }
+
+    body.home-page header.site-header a.brand {
+      font-weight: 700 !important;
+      letter-spacing: 0.08em !important;
     }
 
     body.home-page header.site-header .language-button.is-active {
@@ -104,7 +111,6 @@
       }
 
       body.home-page header.site-header a,
-      body.home-page header.site-header a.brand,
       body.home-page header.site-header button,
       body.home-page header.site-header .language-switch,
       body.home-page header.site-header .language-switch span {
