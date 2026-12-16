@@ -6,12 +6,24 @@
   <meta name="theme-color" content="#ffffff">
   <meta name="description" content="OMS Rocha — selected work and creative practice.">
   <title>OMS Rocha</title>
-  <link rel="preconnect" href="https://googleapis.com">
-  <link rel="preconnect" href="https://gstatic.com" crossorigin>
-  <link href="https://googleapis.com" rel="stylesheet">
   <link rel="stylesheet" href="styles.css">
-  <link rel="stylesheet" href="home.css?v=6">
+  <link rel="stylesheet" href="home.css?v=7">
   <style>
+    @font-face {
+      font-family: 'Manrope';
+      font-style: normal;
+      font-weight: 500;
+      font-display: swap;
+      src: url(https://gstatic.com) format('truetype');
+    }
+    @font-face {
+      font-family: 'Manrope';
+      font-style: normal;
+      font-weight: 700;
+      font-display: swap;
+      src: url(https://gstatic.com) format('truetype');
+    }
+
     html, body.home-page {
       width: 100%;
       height: 100%;
@@ -34,15 +46,15 @@
       left: 0 !important;
       right: 0 !important;
       z-index: 20 !important;
-      height: 88px;
-      min-height: 88px;
+      height: 80px;
+      min-height: 80px;
       background: linear-gradient(to bottom, rgba(0, 0, 0, 0.35), rgba(0, 0, 0, 0)) !important;
       border-bottom: none !important;
       box-shadow: none !important;
     }
 
     body.home-page header.site-header nav.primary-nav {
-      gap: 28px !important;
+      gap: 24px !important;
     }
 
     body.home-page header.site-header a,
@@ -50,8 +62,8 @@
     body.home-page header.site-header .language-switch,
     body.home-page header.site-header .language-switch span {
       font-family: "Manrope", sans-serif !important;
-      font-size: 20px !important;
-      font-weight: 600 !important;
+      font-size: 16px !important;
+      font-weight: 500 !important;
       line-height: 1 !important;
       letter-spacing: 0.06em !important;
       text-transform: uppercase !important;
@@ -106,15 +118,15 @@
 
     @media (max-width: 680px) {
       body.home-page header.site-header {
-        height: 72px;
-        min-height: 72px;
+        height: 68px;
+        min-height: 68px;
       }
 
       body.home-page header.site-header a,
       body.home-page header.site-header button,
       body.home-page header.site-header .language-switch,
       body.home-page header.site-header .language-switch span {
-        font-size: 15px !important;
+        font-size: 14px !important;
       }
     }
   </style>
@@ -169,3 +181,41 @@
   </script>
 </body>
 </html>
+``` [0.1.1]
+</Section>
+
+<Section>
+<Heading level="2">2. Match the Same Top Bar Size on Every Other Page (`styles.css`)</Heading>
+
+Open **`styles.css`**, scroll to the very bottom, and paste this block once so `work.html`, `collabs.html`, `about.html`, `cv.html`, and `contact.html` all use the exact same `16px` size (`14px` on mobile) and bold `700` `OMS ROCHA` brand while keeping dark text on their white backgrounds:
+
+```css
+header.site-header nav.primary-nav {
+  gap: 24px !important;
+}
+
+header.site-header a,
+header.site-header button,
+header.site-header .language-switch,
+header.site-header .language-switch span {
+  font-family: "Manrope", sans-serif !important;
+  font-size: 16px !important;
+  font-weight: 500 !important;
+  line-height: 1 !important;
+  letter-spacing: 0.06em !important;
+  text-transform: uppercase !important;
+}
+
+header.site-header a.brand {
+  font-weight: 700 !important;
+  letter-spacing: 0.08em !important;
+}
+
+@media (max-width: 680px) {
+  header.site-header a,
+  header.site-header button,
+  header.site-header .language-switch,
+  header.site-header .language-switch span {
+    font-size: 14px !important;
+  }
+}
