@@ -27,15 +27,27 @@ body.home-page header.site-header {
   box-shadow: none !important;
 }
 
+/* Slightly bigger, thicker, and uniform white across brand, nav, and EN / ES */
 body.home-page header.site-header a,
-body.home-page header.site-header button {
+body.home-page header.site-header button,
+body.home-page header.site-header .language-switch,
+body.home-page header.site-header .language-switch span {
   font-family: "DM Mono", monospace !important;
-  font-size: 11px !important;
-  font-weight: 400 !important;
+  font-size: 12px !important;
+  font-weight: 500 !important;
   line-height: 1 !important;
   letter-spacing: 0.08em !important;
   text-transform: uppercase !important;
   text-decoration: none !important;
+  color: #fff !important;
+  opacity: 1 !important;
+  text-shadow: 0 1px 6px rgba(0, 0, 0, 0.45);
+}
+
+/* Subtle underline on the active language (EN or ES) instead of a different color */
+body.home-page header.site-header .language-button.is-active {
+  text-decoration: underline !important;
+  text-underline-offset: 4px;
 }
 
 body.home-page main.home-hero {
