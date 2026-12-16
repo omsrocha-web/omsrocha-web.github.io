@@ -35,22 +35,12 @@
     <img class="hero-image is-active" src="oms-portada1.jpg" alt="OMS Rocha portada 1">
     <img class="hero-image" src="oms-portada3.jpg" alt="OMS Rocha portada 3">
     <img class="hero-image" src="oms-portada-mural.jpg" alt="OMS Rocha mural cover">
-    <img class="hero-image" src="besser-commission.jpg" data-fallbacks="besser-commission.png,besser-commission.jpeg,besser-commission.JPG,besser-commission.JPEG,besser-commission.PNG,besser-commission.webp" alt="OMS Rocha Besser commission">
+    <img class="hero-image" src="besser-commission.JPG" alt="OMS Rocha Besser commission">
     <img class="hero-image" src="IMG_9597.JPEG" alt="OMS Rocha artwork">
   </main>
 
   <script>
     (() => {
-      document.querySelectorAll('#home-image .hero-image[data-fallbacks]').forEach((img) => {
-        const list = img.dataset.fallbacks.split(',');
-        let i = 0;
-        img.addEventListener('error', () => {
-          if (i < list.length) {
-            img.src = list[i++];
-          }
-        });
-      });
-
       const slides = document.querySelectorAll('#home-image .hero-image');
       if (slides.length < 2) return;
       let current = 0;
