@@ -10,13 +10,13 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css">
- <link rel="stylesheet" href="home.css?v=2">
+  <link rel="stylesheet" href="home.css?v=2">
   <script src="script.js" defer></script>
 </head>
 <body class="home-page">
   <a class="skip-link" href="#home-image" data-en="Skip to image" data-es="Saltar a la imagen">Skip to image</a>
   <header class="site-header">
-   <a class="brand" href="index.html" aria-label="OMS Rocha - Home">OMS ROCHA</a>
+    <a class="brand" href="index.html" aria-label="OMS Rocha - Home">OMS ROCHA</a>
     <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="primary-nav" aria-label="Open menu"><span></span><span></span></button>
     <nav id="primary-nav" class="primary-nav" aria-label="Primary navigation">
       <a href="work.html" data-en="Work" data-es="Obra">Work</a>
@@ -32,32 +32,33 @@
     </div>
   </header>
   <main id="home-image" class="home-hero" aria-label="Home">
-  <img class="hero-image is-active" src="oms-portada-mural.jpg" alt="OMS Rocha mural cover">
-  <img class="hero-image" src="oms-web-port-2.jpg" alt="OMS Rocha artwork 2">
-  <img class="hero-image" src="oms-web-port-3.jpg" alt="OMS Rocha artwork 3">
-</main>
+    <img class="hero-image is-active" src="oms-portada1.jpg" alt="OMS Rocha portada 1">
+    <img class="hero-image" src="oms-portada3.jpg" alt="OMS Rocha portada 3">
+    <img class="hero-image" src="oms-portada-mural.jpg" alt="OMS Rocha mural cover">
+    <img class="hero-image" src="besser_commission.jpg" alt="OMS Rocha Besser commission">
+    <img class="hero-image" src="IMG_9597.JPEG" alt="OMS Rocha artwork">
+  </main>
 
-<script>
-  (() => {
-    const slides = document.querySelectorAll('#home-image .hero-image');
-    if (slides.length < 2) return;
-    let current = 0;
+  <script>
+    (() => {
+      const slides = document.querySelectorAll('#home-image .hero-image');
+      if (slides.length < 2) return;
+      let current = 0;
 
-    const showNext = () => {
-      slides[current].classList.remove('is-active');
-      current = (current + 1) % slides.length;
-      slides[current].classList.add('is-active');
-    };
+      const showNext = () => {
+        slides[current].classList.remove('is-active');
+        current = (current + 1) % slides.length;
+        slides[current].classList.add('is-active');
+      };
 
-    let timer = setInterval(showNext, 4500);
+      let timer = setInterval(showNext, 4500);
 
-    document.getElementById('home-image').addEventListener('click', () => {
-      clearInterval(timer);
-      showNext();
-      timer = setInterval(showNext, 4500);
-    });
-  })();
-</script>
-
+      document.getElementById('home-image').addEventListener('click', () => {
+        clearInterval(timer);
+        showNext();
+        timer = setInterval(showNext, 4500);
+      });
+    })();
+  </script>
 </body>
 </html>
