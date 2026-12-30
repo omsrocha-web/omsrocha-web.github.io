@@ -264,94 +264,67 @@
       }
     }
   </style>
-  <script src="script.js" defer></script>
-</head>
-<body class="home-page">
-  <a class="skip-link" href="#home-image" data-en="Skip to image" data-es="Saltar a la imagen">Skip to image</a>
-  <header class="site-header">
-    <a class="brand" href="index.html" aria-label="OMS Rocha - Home">OMS ROCHA</a>
-    <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="primary-nav" aria-label="Open menu"><span></span><span></span></button>
-    <nav id="primary-nav" class="primary-nav" aria-label="Primary navigation">
-      <div class="nav-dropdown">
-        <button type="button" class="nav-dropdown-trigger" aria-expanded="false" data-en="Work" data-es="Obra">Work</button>
-        <ul class="nav-dropdown-menu" aria-label="Work titles">
-          <li><a href="mural-series.html">Mural Series</a></li>
-          <li><a href="besser-commission.html">Besser Commission</a></li>
-          <li><a href="portada-1.html">Portada I</a></li>
-          <li><a href="portada-3.html">Portada III</a></li>
-          <li><a href="untitled-study.html">Untitled Study</a></li>
-        </ul>
-      </div>
-      <a href="collabs.html" data-en="Collabs" data-es="Colaboraciones">Collabs</a>
-      <a href="about.html" data-en="About" data-es="Sobre mí">About</a>
-      <a href="cv.html">CV</a>
-      <a href="contact.html" data-en="Contact" data-es="Contacto">Contact</a>
-    </nav>
-    <div class="language-switch" aria-label="Language">
-      <button type="button" class="language-button is-active" data-language="en" aria-pressed="true">EN</button>
-      <span aria-hidden="true">/</span>
-      <button type="button" class="language-button" data-language="es" aria-pressed="false">ES</button>
-    </div>
-  </header>
-  <main id="home-image" class="home-hero" aria-label="Home">
-    <img class="hero-image is-active" src="oms-portada1.jpg" alt="OMS Rocha portada 1">
-    <img class="hero-image" src="oms-portada3.jpg" alt="OMS Rocha portada 3">
-    <img class="hero-image" src="oms-portada-mural.jpg" alt="OMS Rocha mural cover">
-    <img class="hero-image" src="besser-commission.JPG" alt="OMS Rocha Besser commission">
-    <img class="hero-image" src="IMG_9597.JPEG" alt="OMS Rocha artwork">
-  </main>
+ <script>
+  (() => {
+    const menuToggle = document.querySelector('.menu-toggle');
+    const primaryNav = document.getElementById('primary-nav');
 
-  <script>
-    (() => {
-      const menuToggle = document.querySelector('.menu-toggle');
-      const primaryNav = document.getElementById('primary-nav');
-
-      if (menuToggle && primaryNav) {
-        menuToggle.addEventListener('click', (e) => {
-          e.stopPropagation();
-          const expanded = menuToggle.getAttribute('aria-expanded') === 'true';
-          const nextState = !expanded;
-          menuToggle.setAttribute('aria-expanded', String(nextState));
-          primaryNav.classList.toggle('is-open', nextState);
-        });
-      }
-
-      const dropdown = document.querySelector('.nav-dropdown');
-      const trigger = document.querySelector('.nav-dropdown-trigger');
-
-      if (dropdown && trigger) {
-        trigger.addEventListener('click', (e) => {
-          e.stopPropagation();
-          const isOpen = dropdown.classList.toggle('is-open');
-          trigger.setAttribute('aria-expanded', String(isOpen));
-        });
-
-        document.addEventListener('click', (e) => {
-          if (!dropdown.contains(e.target)) {
-            dropdown.classList.remove('is-open');
-            trigger.setAttribute('aria-expanded', 'false');
-          }
-        });
-      }
-
-      const slides = document.querySelectorAll('#home-image .hero-image');
-      if (slides.length < 2) return;
-      let current = 0;
-
-      const showNext = () => {
-        slides[current].classList.remove('is-active');
-        current = (current + 1) % slides.length;
-        slides[current].classList.add('is-active');
+    if (menuToggle && primaryNav) {
+      const syncMenu = () => {
+        const isOpen = menuToggle.getAttribute('aria-expanded') === 'true' || primaryNav.classList.contains('is-open');
+        primaryNav.style.setProperty('display', isOpen ? 'flex' : 'none', 'important');
       };
 
-      let timer = setInterval(showNext, 4500);
+      new MutationObserver(syncMenu).observe(menuToggle, { attributes: true, attributeFilter: ['aria-expanded'] });
+      new MutationObserver(syncMenu).observe(primaryNav, { attributes: true, attributeFilter: ['class'] });
 
-      document.getElementById('home-image').addEventListener('click', () => {
-        clearInterval(timer);
-        showNext();
-        timer = setInterval(showNext, 4500);
+      setTimeout(() => {
+        if (menuToggle.getAttribute('aria-expanded') === null) {
+          menuToggle.addEventListener('click', () => {
+            const next = menuToggle.getAttribute('aria-expanded') !== 'true';
+            menuToggle.setAttribute('aria-expanded', String(next));
+            primaryNav.classList.toggle('is-open', next);
+          });
+        }
+      }, 300);
+    }
+
+    const dropdown = document.querySelector('.nav-dropdown');
+    const trigger = document.querySelector('.nav-dropdown-trigger');
+
+    if (dropdown && trigger) {
+      trigger.addEventListener('click', (e) => {
+        e.stopPropagation();
+        const isOpen = dropdown.classList.toggle('is-open');
+        trigger.setAttribute('aria-expanded', String(isOpen));
       });
-    })();
-  </script>
+
+      document.addEventListener('click', (e) => {
+        if (!dropdown.contains(e.target)) {
+          dropdown.classList.remove('is-open');
+          trigger.setAttribute('aria-expanded', 'false');
+        }
+      });
+    }
+
+    const slides = document.querySelectorAll('#home-image .hero-image');
+    if (slides.length < 2) return;
+    let current = 0;
+
+    const showNext = () => {
+      slides[current].classList.remove('is-active');
+      current = (current + 1) % slides.length;
+      slides[current].classList.add('is-active');
+    };
+
+    let timer = setInterval(showNext, 4500);
+
+    document.getElementById('home-image').addEventListener('click', () => {
+      clearInterval(timer);
+      showNext();
+      timer = setInterval(showNext, 4500);
+    });
+  })();
+</script>
 </body>
 </html>
