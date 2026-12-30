@@ -6,7 +6,7 @@
   <meta name="theme-color" content="#ffffff">
   <meta name="description" content="OMS Rocha — selected work and creative practice.">
   <title>OMS Rocha</title>
-  <link rel="stylesheet" href="styles.css?v=4">
+  <link rel="stylesheet" href="styles.css?v=6">
   <link rel="stylesheet" href="home.css?v=9">
   <style>
     @font-face {
@@ -214,7 +214,12 @@
           <li><a href="untitled-study.html">Untitled Study</a></li>
         </ul>
       </div>
-      <a href="collabs.html" data-en="Collabs" data-es="Colaboraciones">Collabs</a>
+      <div class="nav-dropdown">
+        <button type="button" class="nav-dropdown-trigger" aria-expanded="false" data-en="Collabs" data-es="Colaboraciones">Collabs</button>
+        <ul class="nav-dropdown-menu" aria-label="Collaborations">
+          <li><a href="distinto-vinicola.html">Distinto</a></li>
+        </ul>
+      </div>
       <a href="about.html" data-en="About" data-es="Sobre mí">About</a>
       <a href="cv.html">CV</a>
       <a href="contact.html" data-en="Contact" data-es="Contacto">Contact</a>
@@ -352,23 +357,34 @@
         });
       }
 
-      const dropdown = document.querySelector('.nav-dropdown');
-      const trigger = document.querySelector('.nav-dropdown-trigger');
+      const dropdowns = document.querySelectorAll('.nav-dropdown');
+      dropdowns.forEach((dropdown) => {
+        const trigger = dropdown.querySelector('.nav-dropdown-trigger');
+        if (!trigger) return;
 
-      if (dropdown && trigger) {
         trigger.addEventListener('click', (e) => {
           e.stopPropagation();
+          dropdowns.forEach((other) => {
+            if (other !== dropdown) {
+              other.classList.remove('is-open');
+              const otherTrigger = other.querySelector('.nav-dropdown-trigger');
+              if (otherTrigger) otherTrigger.setAttribute('aria-expanded', 'false');
+            }
+          });
           const isOpen = dropdown.classList.toggle('is-open');
           trigger.setAttribute('aria-expanded', String(isOpen));
         });
+      });
 
-        document.addEventListener('click', (e) => {
+      document.addEventListener('click', (e) => {
+        dropdowns.forEach((dropdown) => {
           if (!dropdown.contains(e.target)) {
             dropdown.classList.remove('is-open');
-            trigger.setAttribute('aria-expanded', 'false');
+            const trigger = dropdown.querySelector('.nav-dropdown-trigger');
+            if (trigger) trigger.setAttribute('aria-expanded', 'false');
           }
         });
-      }
+      });
 
       const slides = document.querySelectorAll('#home-image .hero-image');
       if (slides.length < 2) return;
