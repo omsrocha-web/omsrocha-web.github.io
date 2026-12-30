@@ -6,23 +6,12 @@
   <meta name="theme-color" content="#ffffff">
   <meta name="description" content="OMS Rocha — CV & Artistic Trajectory.">
   <title>CV — OMS Rocha</title>
- <link rel="preconnect" href="https://googleapis.com">
-<link rel="preconnect" href="https://gstatic.com" crossorigin>
-<link href="https://googleapis.com" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=5">
+  <link rel="stylesheet" href="styles.css?v=7">
   <style>
-    body.cv-page {
-      margin: 0;
-      background: #ffffff;
-      color: #171715;
-      -webkit-font-smoothing: antialiased;
-    }
-
     .cv-container {
       max-width: 780px;
       margin: 130px auto 110px;
       padding: 0 28px;
-      box-sizing: border-box;
     }
 
     .cv-page-title {
@@ -102,7 +91,12 @@
     <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="primary-nav" aria-label="Open menu"><span></span><span></span></button>
     <nav id="primary-nav" class="primary-nav" aria-label="Primary navigation">
       <a href="work.html" data-en="Work" data-es="Obra">Work</a>
-      <a href="collabs.html" data-en="Collabs" data-es="Colaboraciones">Collabs</a>
+      <div class="nav-dropdown">
+        <button type="button" class="nav-dropdown-trigger" aria-expanded="false" data-en="Collabs" data-es="Colaboraciones">Collabs</button>
+        <ul class="nav-dropdown-menu" aria-label="Collaborations">
+          <li><a href="distinto-vinicola.html">Distinto</a></li>
+        </ul>
+      </div>
       <a href="about.html" data-en="About" data-es="Sobre mí">About</a>
       <a href="cv.html" aria-current="page">CV</a>
       <a href="contact.html" data-en="Contact" data-es="Contacto">Contact</a>
@@ -120,104 +114,61 @@
     <section class="cv-section" aria-labelledby="solo-heading">
       <h2 id="solo-heading" class="cv-section-heading" data-en="Solo Exhibitions" data-es="Exposiciones Individuales">Solo Exhibitions</h2>
       <ul class="cv-list">
-        <li class="cv-item">
-          <span class="cv-year">2026</span>
-          <span><span class="cv-title">Testigo Ígneo</span>, Casa Camelia Galería, Mexico City, Mexico</span>
-        </li>
-        <li class="cv-item">
-          <span class="cv-year">2025</span>
-          <span><span class="cv-title">The Circle Practice</span>, Pluku Gallery, Prague, Czech Republic</span>
-        </li>
-        <li class="cv-item">
-          <span class="cv-year">2024</span>
-          <span><span class="cv-title">Tlillan</span>, Kulturni Centar Dorćol, Belgrade, Serbia</span>
-        </li>
-        <li class="cv-item">
-          <span class="cv-year">2023</span>
-          <span><span class="cv-title">Tenkui</span>, Mission 1, London, United Kingdom</span>
-        </li>
-        <li class="cv-item">
-          <span class="cv-year">2023</span>
-          <span>Solo Exhibition, Jam in a Jar, London, United Kingdom</span>
-        </li>
-        <li class="cv-item">
-          <span class="cv-year">2022</span>
-          <span>Solo Exhibition, Mayfair Bar, London, United Kingdom</span>
-        </li>
+        <li class="cv-item"><span class="cv-year">2026</span><span><span class="cv-title">Testigo Ígneo</span>, Casa Camelia Galería, Mexico City, Mexico</span></li>
+        <li class="cv-item"><span class="cv-year">2025</span><span><span class="cv-title">The Circle Practice</span>, Pluku Gallery, Prague, Czech Republic</span></li>
+        <li class="cv-item"><span class="cv-year">2024</span><span><span class="cv-title">Tlillan</span>, Kulturni Centar Dorćol, Belgrade, Serbia</span></li>
+        <li class="cv-item"><span class="cv-year">2023</span><span><span class="cv-title">Tenkui</span>, Mission 1, London, United Kingdom</span></li>
+        <li class="cv-item"><span class="cv-year">2023</span><span>Solo Exhibition, Jam in a Jar, London, United Kingdom</span></li>
+        <li class="cv-item"><span class="cv-year">2022</span><span>Solo Exhibition, Mayfair Bar, London, United Kingdom</span></li>
       </ul>
     </section>
 
     <section class="cv-section" aria-labelledby="group-heading">
       <h2 id="group-heading" class="cv-section-heading" data-en="Duo &amp; Group Exhibitions" data-es="Exposiciones Dúo y Colectivas">Duo &amp; Group Exhibitions</h2>
       <ul class="cv-list">
-        <li class="cv-item">
-          <span class="cv-year">2024</span>
-          <span><span class="cv-title">I Present 2.0</span>, Mexican Embassy in the UK, London, United Kingdom</span>
-        </li>
-        <li class="cv-item">
-          <span class="cv-year">2024</span>
-          <span><span class="cv-title">Tenkui</span>, De.Studio, Amsterdam, Netherlands</span>
-        </li>
-        <li class="cv-item">
-          <span class="cv-year">2023</span>
-          <span>Duo Exhibition, OFI Invest, Paris, France</span>
-        </li>
-        <li class="cv-item">
-          <span class="cv-year">2023</span>
-          <span><span class="cv-title">I Present</span>, Mexican Embassy in the UK, London, United Kingdom</span>
-        </li>
-        <li class="cv-item">
-          <span class="cv-year">2023</span>
-          <span>Group Exhibition, St Giles Cripplegate, Barbican, London, United Kingdom</span>
-        </li>
-        <li class="cv-item">
-          <span class="cv-year">2023</span>
-          <span>Group Exhibition, Finspace Group, London, United Kingdom</span>
-        </li>
-        <li class="cv-item">
-          <span class="cv-year">2021</span>
-          <span>Lariot Collective Group Exhibition, Hoxton Gallery, London, United Kingdom</span>
-        </li>
-        <li class="cv-item">
-          <span class="cv-year">2021</span>
-          <span>Group Exhibition, Manchester Contemporary, Manchester, United Kingdom</span>
-        </li>
-        <li class="cv-item">
-          <span class="cv-year">2019</span>
-          <span>Group Exhibition, Casa Equis, Mexico City, Mexico</span>
-        </li>
-        <li class="cv-item">
-          <span class="cv-year">2019</span>
-          <span>Group Exhibition, HOPE, Mexico City, Mexico</span>
-        </li>
-        <li class="cv-item">
-          <span class="cv-year">2019</span>
-          <span>Group Exhibition, Casa Basalta (Zona Maco Art Fair), Mexico City, Mexico</span>
-        </li>
+        <li class="cv-item"><span class="cv-year">2024</span><span><span class="cv-title">I Present 2.0</span>, Mexican Embassy in the UK, London, United Kingdom</span></li>
+        <li class="cv-item"><span class="cv-year">2024</span><span><span class="cv-title">Tenkui</span>, De.Studio, Amsterdam, Netherlands</span></li>
+        <li class="cv-item"><span class="cv-year">2023</span><span>Duo Exhibition, OFI Invest, Paris, France</span></li>
+        <li class="cv-item"><span class="cv-year">2023</span><span><span class="cv-title">I Present</span>, Mexican Embassy in the UK, London, United Kingdom</span></li>
+        <li class="cv-item"><span class="cv-year">2023</span><span>Group Exhibition, St Giles Cripplegate, Barbican, London, United Kingdom</span></li>
+        <li class="cv-item"><span class="cv-year">2023</span><span>Group Exhibition, Finspace Group, London, United Kingdom</span></li>
+        <li class="cv-item"><span class="cv-year">2021</span><span>Lariot Collective Group Exhibition, Hoxton Gallery, London, United Kingdom</span></li>
+        <li class="cv-item"><span class="cv-year">2021</span><span>Group Exhibition, Manchester Contemporary, Manchester, United Kingdom</span></li>
+        <li class="cv-item"><span class="cv-year">2019</span><span>Group Exhibition, Casa Equis, Mexico City, Mexico</span></li>
+        <li class="cv-item"><span class="cv-year">2019</span><span>Group Exhibition, HOPE, Mexico City, Mexico</span></li>
+        <li class="cv-item"><span class="cv-year">2019</span><span>Group Exhibition, Casa Basalta (Zona Maco Art Fair), Mexico City, Mexico</span></li>
       </ul>
     </section>
 
     <section class="cv-section" aria-labelledby="live-heading">
       <h2 id="live-heading" class="cv-section-heading" data-en="Live Performances &amp; Permanent Installations" data-es="Performances en Vivo e Instalaciones Permanentes">Live Performances &amp; Permanent Installations</h2>
       <ul class="cv-list">
-        <li class="cv-item">
-          <span class="cv-year">2024</span>
-          <span>Permanent Installation, Luna Omakase, London, United Kingdom</span>
-        </li>
-        <li class="cv-item">
-          <span class="cv-year">2023</span>
-          <span>Live Performance, <span class="cv-title">Love Hero</span>, Hotel Amano, London, United Kingdom</span>
-        </li>
-        <li class="cv-item">
-          <span class="cv-year">2022</span>
-          <span>Permanent Installation, Viajante Bar, London, United Kingdom</span>
-        </li>
-        <li class="cv-item">
-          <span class="cv-year">2022</span>
-          <span>Live Painting, Vivir Tequila, Soho, London, United Kingdom</span>
-        </li>
+        <li class="cv-item"><span class="cv-year">2024</span><span>Permanent Installation, Luna Omakase, London, United Kingdom</span></li>
+        <li class="cv-item"><span class="cv-year">2023</span><span>Live Performance, <span class="cv-title">Love Hero</span>, Hotel Amano, London, United Kingdom</span></li>
+        <li class="cv-item"><span class="cv-year">2022</span><span>Permanent Installation, Viajante Bar, London, United Kingdom</span></li>
+        <li class="cv-item"><span class="cv-year">2022</span><span>Live Painting, Vivir Tequila, Soho, London, United Kingdom</span></li>
       </ul>
     </section>
   </main>
+
+  <script>
+    (() => {
+      const dropdown = document.querySelector('.nav-dropdown');
+      const trigger = document.querySelector('.nav-dropdown-trigger');
+      if (dropdown && trigger) {
+        trigger.addEventListener('click', (e) => {
+          e.stopPropagation();
+          const isOpen = dropdown.classList.toggle('is-open');
+          trigger.setAttribute('aria-expanded', String(isOpen));
+        });
+        document.addEventListener('click', (e) => {
+          if (!dropdown.contains(e.target)) {
+            dropdown.classList.remove('is-open');
+            trigger.setAttribute('aria-expanded', 'false');
+          }
+        });
+      }
+    })();
+  </script>
 </body>
 </html>
