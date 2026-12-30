@@ -6,25 +6,12 @@
   <meta name="theme-color" content="#ffffff">
   <meta name="description" content="OMS Rocha — selected work and creative practice.">
   <title>OMS Rocha</title>
-  <link rel="stylesheet" href="styles.css?v=6">
-  <link rel="stylesheet" href="home.css?v=9">
+  <link rel="preconnect" href="https://googleapis.com">
+  <link rel="preconnect" href="https://gstatic.com" crossorigin>
+  <link href="https://googleapis.com" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css?v=8">
+  <link rel="stylesheet" href="home.css?v=10">
   <style>
-    @font-face {
-      font-family: 'DM Mono';
-      font-style: normal;
-      font-weight: 400;
-      font-display: swap;
-      src: url(https://gstatic.com) format('truetype');
-    }
-
-    @font-face {
-      font-family: 'Manrope';
-      font-style: normal;
-      font-weight: 500;
-      font-display: swap;
-      src: url(https://gstatic.com) format('truetype');
-    }
-
     html, body.home-page {
       width: 100%;
       height: 100%;
@@ -47,14 +34,14 @@
       left: 0 !important;
       right: 0 !important;
       z-index: 100 !important;
+      width: 100% !important;
       height: 80px;
       min-height: 80px;
       display: flex !important;
       align-items: center !important;
       justify-content: flex-start !important;
-      gap: 24px !important;
-      padding-left: 28px !important;
-      padding-right: 28px !important;
+      gap: 20px !important;
+      padding: 0 28px !important;
       box-sizing: border-box !important;
       background: linear-gradient(to bottom, rgba(0, 0, 0, 0.35), rgba(0, 0, 0, 0)) !important;
       border-bottom: none !important;
@@ -77,10 +64,10 @@
     }
 
     body.home-page header.site-header nav.primary-nav {
-      margin-left: auto !important;
+      margin-left: 0 !important;
       display: flex !important;
       align-items: center !important;
-      gap: 22px !important;
+      gap: 20px !important;
       overflow: visible !important;
     }
 
@@ -104,6 +91,13 @@
       padding: 0 !important;
       cursor: pointer;
       text-shadow: 0 1px 6px rgba(0, 0, 0, 0.55);
+    }
+
+    body.home-page header.site-header .language-switch {
+      display: inline-flex !important;
+      align-items: center !important;
+      gap: 6px !important;
+      flex-shrink: 0 !important;
     }
 
     body.home-page .nav-dropdown {
@@ -130,6 +124,7 @@
       pointer-events: none;
       transform: translateY(-4px);
       transition: opacity 0.2s ease, transform 0.2s ease, visibility 0.2s ease;
+      z-index: 120;
     }
 
     body.home-page .nav-dropdown.is-open .nav-dropdown-menu,
