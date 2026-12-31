@@ -9,7 +9,7 @@
   <link rel="preconnect" href="https://googleapis.com">
   <link rel="preconnect" href="https://gstatic.com" crossorigin>
   <link href="https://googleapis.com" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=9">
+  <link rel="stylesheet" href="styles.css?v=11">
   <style>
     .cv-container {
       max-width: 780px;
@@ -73,16 +73,6 @@
       color: #171715;
     }
 
-    .cv-link {
-      color: inherit;
-      text-decoration: underline;
-      text-underline-offset: 3px;
-    }
-
-    .cv-link:hover {
-      opacity: 0.65;
-    }
-
     @media (max-width: 680px) {
       .cv-container {
         margin: 100px auto 80px;
@@ -103,14 +93,29 @@
     <a class="brand" href="index.html" aria-label="OMS Rocha - Home">OMS ROCHA</a>
     <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="primary-nav" aria-label="Open menu"><span></span><span></span></button>
     <nav id="primary-nav" class="primary-nav" aria-label="Primary navigation">
-      <a href="work.html" data-en="Work" data-es="Obra">Work</a>
+      <div class="nav-dropdown">
+        <button type="button" class="nav-dropdown-trigger" aria-expanded="false" data-en="Work" data-es="Obra">Work</button>
+        <ul class="nav-dropdown-menu" aria-label="Work titles">
+          <li><a href="mural-series.html">Mural Series</a></li>
+          <li><a href="besser-commission.html">Besser Commission</a></li>
+          <li><a href="portada-1.html">Portada I</a></li>
+          <li><a href="portada-3.html">Portada III</a></li>
+          <li><a href="untitled-study.html">Untitled Study</a></li>
+        </ul>
+      </div>
       <div class="nav-dropdown">
         <button type="button" class="nav-dropdown-trigger" aria-expanded="false" data-en="Collabs" data-es="Colaboraciones">Collabs</button>
         <ul class="nav-dropdown-menu" aria-label="Collaborations">
           <li><a href="distinto-vinicola.html">Distinto</a></li>
         </ul>
       </div>
-      <a href="about.html" data-en="About" data-es="Sobre mí">About</a>
+      <div class="nav-dropdown">
+        <button type="button" class="nav-dropdown-trigger" aria-expanded="false" data-en="About" data-es="Sobre mí">About</button>
+        <ul class="nav-dropdown-menu" aria-label="About sections">
+          <li><a href="about.html" data-en="Bio" data-es="Biografía">Bio</a></li>
+          <li><a href="press.html" data-en="Press" data-es="Prensa">Press</a></li>
+        </ul>
+      </div>
       <a href="cv.html" aria-current="page">CV</a>
       <a href="contact.html" data-en="Contact" data-es="Contacto">Contact</a>
     </nav>
@@ -156,7 +161,7 @@
     <section class="cv-section" aria-labelledby="live-heading">
       <h2 id="live-heading" class="cv-section-heading" data-en="Live Performances &amp; Permanent Installations" data-es="Performances en Vivo e Instalaciones Permanentes">Live Performances &amp; Permanent Installations</h2>
       <ul class="cv-list">
-        <li class="cv-item"><span class="cv-year">2026</span><span>Live Performance, <span class="cv-title">Tlillan</span>, <a class="cv-link" href="https://www.westminster.ac.uk/news/university-of-westminster-hosts-48-hour-film-challenge-to-explore-migration-through-power-of-storytelling" target="_blank" rel="noopener noreferrer">Migrant Film Festival (Cine Latino &amp; HOMELANDS)</a>, Fyvie Hall, University of Westminster, London, United Kingdom</span></li>
+        <li class="cv-item"><span class="cv-year">2026</span><span>Live Performance, <span class="cv-title">Tlillan</span>, Migrant Film Festival (Cine Latino &amp; HOMELANDS), Fyvie Hall, University of Westminster, London, United Kingdom</span></li>
         <li class="cv-item"><span class="cv-year">2024</span><span>Permanent Installation, Luna Omakase, London, United Kingdom</span></li>
         <li class="cv-item"><span class="cv-year">2023</span><span>Live Performance, <span class="cv-title">Love Hero</span>, Hotel Amano, London, United Kingdom</span></li>
         <li class="cv-item"><span class="cv-year">2022</span><span>Permanent Installation, Viajante Bar, London, United Kingdom</span></li>
@@ -167,21 +172,32 @@
 
   <script>
     (() => {
-      const dropdown = document.querySelector('.nav-dropdown');
-      const trigger = document.querySelector('.nav-dropdown-trigger');
-      if (dropdown && trigger) {
+      const dropdowns = document.querySelectorAll('.nav-dropdown');
+      dropdowns.forEach((dropdown) => {
+        const trigger = dropdown.querySelector('.nav-dropdown-trigger');
+        if (!trigger) return;
         trigger.addEventListener('click', (e) => {
           e.stopPropagation();
+          dropdowns.forEach((other) => {
+            if (other !== dropdown) {
+              other.classList.remove('is-open');
+              const otherTrigger = other.querySelector('.nav-dropdown-trigger');
+              if (otherTrigger) otherTrigger.setAttribute('aria-expanded', 'false');
+            }
+          });
           const isOpen = dropdown.classList.toggle('is-open');
           trigger.setAttribute('aria-expanded', String(isOpen));
         });
-        document.addEventListener('click', (e) => {
+      });
+      document.addEventListener('click', (e) => {
+        dropdowns.forEach((dropdown) => {
           if (!dropdown.contains(e.target)) {
             dropdown.classList.remove('is-open');
-            trigger.setAttribute('aria-expanded', 'false');
+            const trigger = dropdown.querySelector('.nav-dropdown-trigger');
+            if (trigger) trigger.setAttribute('aria-expanded', 'false');
           }
         });
-      }
+      });
     })();
   </script>
 </body>
