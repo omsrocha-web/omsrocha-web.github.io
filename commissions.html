@@ -1,1 +1,347 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#ffffff">
+  <meta name="description" content="OMS Rocha — Site-Specific Commissions & Permanent Installations.">
+  <title>Commissions — OMS Rocha</title>
+  <link rel="preconnect" href="https://googleapis.com">
+  <link rel="preconnect" href="https://gstatic.com" crossorigin>
+  <link href="https://googleapis.com" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css?v=12">
+  <style>
+    .series-container {
+      max-width: 1120px;
+      margin: 130px auto 120px;
+      padding: 0 36px;
+      box-sizing: border-box;
+    }
 
+    .series-header {
+      max-width: 680px;
+      margin-bottom: 56px;
+    }
+
+    .series-kicker {
+      font-family: "DM Mono", monospace;
+      font-size: 12px;
+      font-weight: 500;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: #6b6b66;
+      margin: 0 0 12px;
+    }
+
+    .series-title {
+      font-family: "Manrope", sans-serif;
+      font-size: 32px;
+      font-weight: 500;
+      line-height: 1.2;
+      color: #171715;
+      margin: 0 0 14px;
+    }
+
+    .series-intro {
+      font-family: "Manrope", sans-serif;
+      font-size: 15px;
+      line-height: 1.7;
+      color: #4a4a45;
+      margin: 0;
+    }
+
+    .works-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 48px 32px;
+    }
+
+    .work-card {
+      margin: 0;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .work-frame {
+      width: 100%;
+      aspect-ratio: 3 / 4;
+      overflow: hidden;
+      background: #f5f5f2;
+      margin-bottom: 16px;
+      cursor: zoom-in;
+    }
+
+    .work-frame img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center center;
+      display: block;
+      transition: transform 0.55s ease;
+    }
+
+    .work-frame:hover img {
+      transform: scale(1.025);
+    }
+
+    .work-caption {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .work-title-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 12px;
+    }
+
+    .work-title {
+      font-family: "Manrope", sans-serif;
+      font-size: 15px;
+      font-weight: 500;
+      font-style: italic;
+      color: #171715;
+      margin: 0;
+    }
+
+    .work-year {
+      font-family: "DM Mono", monospace;
+      font-size: 12px;
+      color: #7a7a74;
+      flex-shrink: 0;
+    }
+
+    .work-medium {
+      font-family: "Manrope", sans-serif;
+      font-size: 13px;
+      color: #555550;
+      margin: 0 0 6px;
+    }
+
+    .work-meta {
+      list-style: none;
+      margin: 0;
+      padding: 8px 0 0;
+      border-top: 1px solid rgba(23, 23, 21, 0.08);
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      font-family: "DM Mono", monospace;
+      font-size: 11px;
+      line-height: 1.5;
+      color: #6b6b66;
+    }
+
+    .work-meta strong {
+      font-weight: 500;
+      color: #171715;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+    }
+
+    .lightbox {
+      position: fixed;
+      inset: 0;
+      z-index: 500;
+      background: rgba(255, 255, 255, 0.97);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 40px 24px;
+      box-sizing: border-box;
+      cursor: zoom-out;
+    }
+
+    .lightbox.is-open {
+      display: flex;
+    }
+
+    .lightbox-inner {
+      max-width: 820px;
+      max-height: 90vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+    }
+
+    .lightbox-inner img {
+      max-width: 100%;
+      max-height: 76vh;
+      object-fit: contain;
+      display: block;
+      margin-bottom: 16px;
+    }
+
+    .lightbox-caption {
+      font-family: "DM Mono", monospace;
+      font-size: 12px;
+      color: #171715;
+      letter-spacing: 0.06em;
+    }
+
+    @media (max-width: 920px) {
+      .works-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 40px 24px;
+      }
+    }
+
+    @media (max-width: 620px) {
+      .series-container {
+        margin: 100px auto 80px;
+        padding: 0 20px;
+      }
+
+      .series-title {
+        font-size: 26px;
+      }
+
+      .works-grid {
+        grid-template-columns: 1fr;
+        gap: 44px;
+      }
+    }
+  </style>
+  <script src="script.js" defer></script>
+</head>
+<body class="series-page">
+  <header class="site-header">
+    <a class="brand" href="index.html" aria-label="OMS Rocha - Home">OMS ROCHA</a>
+    <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="primary-nav" aria-label="Open menu"><span></span><span></span></button>
+    <nav id="primary-nav" class="primary-nav" aria-label="Primary navigation">
+      <div class="nav-dropdown">
+        <button type="button" class="nav-dropdown-trigger" aria-expanded="false" data-en="Work" data-es="Obra">Work</button>
+        <ul class="nav-dropdown-menu" aria-label="Work categories">
+          <li><a href="gold-portals.html" data-en="Gold Portals" data-es="Portales de Oro">Gold Portals</a></li>
+          <li><a href="neon-portals.html" data-en="Neon Portals" data-es="Portales de Neón">Neon Portals</a></li>
+          <li><a href="sculpture.html" data-en="Sculpture" data-es="Escultura">Sculpture</a></li>
+          <li><a href="commissions.html" aria-current="page" data-en="Commissions" data-es="Comisiones">Commissions</a></li>
+        </ul>
+      </div>
+      <div class="nav-dropdown">
+        <button type="button" class="nav-dropdown-trigger" aria-expanded="false" data-en="Collabs" data-es="Colaboraciones">Collabs</button>
+        <ul class="nav-dropdown-menu" aria-label="Collaborations">
+          <li><a href="distinto-vinicola.html">Distinto</a></li>
+        </ul>
+      </div>
+      <div class="nav-dropdown">
+        <button type="button" class="nav-dropdown-trigger" aria-expanded="false" data-en="About" data-es="Sobre mí">About</button>
+        <ul class="nav-dropdown-menu" aria-label="About sections">
+          <li><a href="about.html" data-en="Bio" data-es="Biografía">Bio</a></li>
+          <li><a href="press.html" data-en="Press" data-es="Prensa">Press</a></li>
+        </ul>
+      </div>
+      <a href="cv.html">CV</a>
+      <a href="contact.html" data-en="Contact" data-es="Contacto">Contact</a>
+    </nav>
+    <div class="language-switch" aria-label="Language">
+      <button type="button" class="language-button is-active" data-language="en" aria-pressed="true">EN</button>
+      <span aria-hidden="true">/</span>
+      <button type="button" class="language-button" data-language="es" aria-pressed="false">ES</button>
+    </div>
+  </header>
+
+  <main class="series-container">
+    <header class="series-header">
+      <p class="series-kicker" data-en="Selected Works" data-es="Obra Seleccionada">Selected Works</p>
+      <h1 class="series-title" data-en="Commissions" data-es="Comisiones">Commissions</h1>
+      <p class="series-intro" data-en="Site-specific commissions, public murals, and permanent architectural installations." data-es="Comisiones de sitio específico, murales públicos e instalaciones arquitectónicas permanentes.">Site-specific commissions, public murals, and permanent architectural installations.</p>
+    </header>
+
+    <section class="works-grid" aria-label="Commissions gallery">
+      <article class="work-card">
+        <div class="work-frame" data-lightbox-src="besser-commission.JPG" data-lightbox-caption="Private Commission — Created in United Kingdom · Installed in London">
+          <img src="besser-commission.JPG" alt="Commissioned work by OMS Rocha" loading="lazy">
+        </div>
+        <div class="work-caption">
+          <div class="work-title-row">
+            <h2 class="work-title">Besser Commission</h2>
+            <span class="work-year">2024</span>
+          </div>
+          <p class="work-medium" data-en="Gold leaf and mixed media on canvas · Site-specific" data-es="Hoja de oro y técnica mixta sobre lienzo · Sitio específico">Gold leaf and mixed media on canvas · Site-specific</p>
+          <ul class="work-meta">
+            <li><strong data-en="Created:" data-es="Creada en:">Created:</strong> <span data-en="United Kingdom" data-es="Reino Unido">United Kingdom</span></li>
+            <li><strong data-en="Exhibited:" data-es="Ubicación:">Exhibited:</strong> <span data-en="London, United Kingdom" data-es="Londres, Reino Unido">London, United Kingdom</span></li>
+          </ul>
+        </div>
+      </article>
+
+      <article class="work-card">
+        <div class="work-frame" data-lightbox-src="oms-portada-mural.jpg" data-lightbox-caption="Public Mural Intervention — Created in United Kingdom · London">
+          <img src="oms-portada-mural.jpg" alt="Public mural by OMS Rocha" loading="lazy">
+        </div>
+        <div class="work-caption">
+          <div class="work-title-row">
+            <h2 class="work-title">Public Mural Intervention</h2>
+            <span class="work-year">2024</span>
+          </div>
+          <p class="work-medium" data-en="Exterior mural paint · Permanent architectural intervention" data-es="Pintura mural exterior · Intervención arquitectónica permanente">Exterior mural paint · Permanent architectural intervention</p>
+          <ul class="work-meta">
+            <li><strong data-en="Created:" data-es="Creada en:">Created:</strong> <span data-en="United Kingdom" data-es="Reino Unido">United Kingdom</span></li>
+            <li><strong data-en="Exhibited:" data-es="Ubicación:">Exhibited:</strong> <span data-en="London, United Kingdom" data-es="Londres, Reino Unido">London, United Kingdom</span></li>
+          </ul>
+        </div>
+      </article>
+    </section>
+  </main>
+
+  <div class="lightbox" id="work-lightbox" role="dialog" aria-modal="true" aria-label="Artwork preview">
+    <div class="lightbox-inner">
+      <img id="lightbox-img" src="" alt="">
+      <p class="lightbox-caption" id="lightbox-caption"></p>
+    </div>
+  </div>
+
+  <script>
+    (() => {
+      const dropdowns = document.querySelectorAll('.nav-dropdown');
+      dropdowns.forEach((dropdown) => {
+        const trigger = dropdown.querySelector('.nav-dropdown-trigger');
+        if (!trigger) return;
+        trigger.addEventListener('click', (e) => {
+          e.stopPropagation();
+          dropdowns.forEach((other) => {
+            if (other !== dropdown) {
+              other.classList.remove('is-open');
+              const otherTrigger = other.querySelector('.nav-dropdown-trigger');
+              if (otherTrigger) otherTrigger.setAttribute('aria-expanded', 'false');
+            }
+          });
+          const isOpen = dropdown.classList.toggle('is-open');
+          trigger.setAttribute('aria-expanded', String(isOpen));
+        });
+      });
+
+      document.addEventListener('click', (e) => {
+        dropdowns.forEach((dropdown) => {
+          if (!dropdown.contains(e.target)) {
+            dropdown.classList.remove('is-open');
+            const trigger = dropdown.querySelector('.nav-dropdown-trigger');
+            if (trigger) trigger.setAttribute('aria-expanded', 'false');
+          }
+        });
+      });
+
+      const lightbox = document.getElementById('work-lightbox');
+      const lightboxImg = document.getElementById('lightbox-img');
+      const lightboxCaption = document.getElementById('lightbox-caption');
+
+      document.querySelectorAll('.work-frame').forEach((frame) => {
+        frame.addEventListener('click', () => {
+          lightboxImg.src = frame.dataset.lightboxSrc;
+          lightboxImg.alt = frame.querySelector('img')?.alt || '';
+          lightboxCaption.textContent = frame.dataset.lightboxCaption || '';
+          lightbox.classList.add('is-open');
+        });
+      });
+
+      lightbox.addEventListener('click', () => {
+        lightbox.classList.remove('is-open');
+      });
+    })();
+  </script>
+</body>
+</html>
