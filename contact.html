@@ -6,6 +6,9 @@
   <meta name="theme-color" content="#ffffff">
   <meta name="description" content="OMS Rocha — Contact & Inquiries.">
   <title>Contact — OMS Rocha</title>
+  <link rel="preconnect" href="https://googleapis.com">
+  <link rel="preconnect" href="https://gstatic.com" crossorigin>
+  <link href="https://googleapis.com" rel="stylesheet">
   <link rel="stylesheet" href="styles.css?v=12">
   <style>
     .contact-container {
@@ -120,14 +123,9 @@
       transition: background 0.2s ease, color 0.2s ease;
     }
 
-    .form-submit:hover:not(:disabled) {
+    .form-submit:hover {
       background: #ffffff;
       color: #171715;
-    }
-
-    .form-submit:disabled {
-      opacity: 0.55;
-      cursor: wait;
     }
 
     .whatsapp-button {
@@ -151,15 +149,6 @@
       border-color: #171715;
       background: #171715;
       color: #ffffff;
-    }
-
-    .form-status {
-      font-family: "DM Mono", monospace;
-      font-size: 12px;
-      line-height: 1.5;
-      color: #171715;
-      margin: 4px 0 0;
-      min-height: 18px;
     }
 
     .contact-whatsapp-section {
@@ -223,8 +212,10 @@
   <main class="contact-container">
     <h1 class="contact-page-title" data-en="Contact" data-es="Contacto">Contact</h1>
 
-    <form class="contact-form" id="contact-form" action="https://web3forms.com" method="POST">
+    <form class="contact-form" action="https://web3forms.com" method="POST">
       <input type="hidden" name="access_key" value="6d6db1db-0198-46b7-bb2e-1b2a588b1bdf">
+      <input type="hidden" name="subject" value="New Inquiry — OMS Rocha Website">
+      <input type="hidden" name="redirect" value="https://github.io">
       <input type="checkbox" name="botcheck" style="display:none" tabindex="-1" autocomplete="off">
 
       <div class="form-group">
@@ -262,9 +253,8 @@
       </div>
 
       <div class="form-actions">
-        <button class="form-submit" id="form-submit-btn" type="submit" data-en="Send" data-es="Enviar">Send</button>
+        <button class="form-submit" type="submit" data-en="Send" data-es="Enviar">Send</button>
       </div>
-      <p class="form-status" id="form-status" role="status" aria-live="polite"></p>
     </form>
 
     <section class="contact-whatsapp-section" aria-label="WhatsApp direct message">
@@ -274,48 +264,6 @@
 
   <script>
     (() => {
-      const form = document.getElementById('contact-form');
-      const submitBtn = document.getElementById('form-submit-btn');
-      const statusEl = document.getElementById('form-status');
-
-      if (form) {
-        form.addEventListener('submit', async (e) => {
-          e.preventDefault();
-          const isEs = document.documentElement.lang === 'es';
-          submitBtn.disabled = true;
-          statusEl.textContent = isEs ? 'Enviando mensaje...' : 'Sending message...';
-
-          const formData = new FormData(form);
-          formData.append('subject', `OMS Rocha Inquiry — ${formData.get('category') || 'General'} (${formData.get('name') || ''})`);
-
-          try {
-            const response = await fetch('https://web3forms.com', {
-              method: 'POST',
-              headers: {
-                'Accept': 'application/json'
-              },
-              body: formData
-            });
-            const data = await response.json();
-
-            if (response.ok && data.success) {
-              statusEl.textContent = isEs
-                ? 'Mensaje enviado correctamente. Gracias por contactar.'
-                : 'Message sent successfully. Thank you for reaching out.';
-              form.reset();
-            } else {
-              throw new Error(data.message || 'Submission failed');
-            }
-          } catch (err) {
-            statusEl.textContent = isEs
-              ? 'No se pudo enviar el mensaje. Por favor intenta de nuevo o escribe por WhatsApp.'
-              : 'Could not send message right now. Please try again or reach out via WhatsApp.';
-          } finally {
-            submitBtn.disabled = false;
-          }
-        });
-      }
-
       const dropdowns = document.querySelectorAll('.nav-dropdown');
       dropdowns.forEach((dropdown) => {
         const trigger = dropdown.querySelector('.nav-dropdown-trigger');
