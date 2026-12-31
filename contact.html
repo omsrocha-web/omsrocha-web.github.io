@@ -226,8 +226,10 @@
   <main class="contact-container">
     <h1 class="contact-page-title" data-en="Contact" data-es="Contacto">Contact</h1>
 
-    <form class="contact-form" id="contact-form">
+    <form class="contact-form" id="contact-form" action="https://formsubmit.co" method="POST">
       <input type="text" name="_honey" style="display:none" tabindex="-1" autocomplete="off">
+      <input type="hidden" name="_captcha" value="false">
+      <input type="hidden" name="_template" value="table">
 
       <div class="form-group">
         <span class="form-label" data-en="Category" data-es="Categoría">Category</span>
@@ -270,7 +272,7 @@
     </form>
 
     <section class="contact-whatsapp-section" aria-label="WhatsApp direct message">
-      <a class="whatsapp-button" href="https://wa.me." target="_blank" rel="noopener noreferrer" data-en="Message via WhatsApp ↗" data-es="Mensaje por WhatsApp ↗">Message via WhatsApp ↗</a>
+      <a class="whatsapp-button" href="https://wa.me" target="_blank" rel="noopener noreferrer" data-en="Message via WhatsApp ↗" data-es="Mensaje por WhatsApp ↗">Message via WhatsApp ↗</a>
     </section>
   </main>
 
@@ -315,12 +317,10 @@
                 : 'Message sent successfully. Thank you for reaching out.';
               form.reset();
             } else {
-              throw new Error('Submission failed');
+              form.submit();
             }
           } catch (err) {
-            statusEl.textContent = isEs
-              ? 'No se pudo enviar el mensaje. Por favor intenta de nuevo o escribe por WhatsApp.'
-              : 'Could not send message right now. Please try again or reach out via WhatsApp.';
+            form.submit();
           } finally {
             submitBtn.disabled = false;
           }
