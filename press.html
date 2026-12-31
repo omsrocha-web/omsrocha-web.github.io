@@ -4,12 +4,12 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#ffffff">
-  <meta name="description" content="OMS Rocha — Press, Interviews & Selected Web Features.">
+  <meta name="description" content="OMS Rocha — Press, Curatorial Publications & Selected Features.">
   <title>Press — OMS Rocha</title>
   <link rel="preconnect" href="https://googleapis.com">
   <link rel="preconnect" href="https://gstatic.com" crossorigin>
   <link href="https://googleapis.com" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=10">
+  <link rel="stylesheet" href="styles.css?v=11">
   <style>
     .press-container {
       max-width: 780px;
@@ -27,25 +27,39 @@
       margin: 0 0 42px;
     }
 
+    .press-section {
+      margin-bottom: 48px;
+    }
+
+    .press-section-heading {
+      font-family: "DM Mono", monospace;
+      font-size: 12px;
+      font-weight: 500;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: #171715;
+      margin: 0 0 20px;
+    }
+
     .press-list {
       list-style: none;
       margin: 0;
       padding: 0;
       display: flex;
       flex-direction: column;
+      gap: 14px;
     }
 
     .press-item {
       display: grid;
-      grid-template-columns: 56px 1fr;
-      gap: 16px;
+      grid-template-columns: 52px 1fr;
+      gap: 14px;
       align-items: baseline;
-      padding: 20px 0;
-      border-top: 1px solid #e5e5e0;
-    }
-
-    .press-item:last-child {
-      border-bottom: 1px solid #e5e5e0;
+      font-family: "Manrope", sans-serif;
+      font-size: 15px;
+      font-weight: 400;
+      line-height: 1.6;
+      color: #3a3a36;
     }
 
     .press-year {
@@ -55,31 +69,24 @@
     }
 
     .press-link {
-      display: block;
-      text-decoration: none;
       color: #171715;
+      text-decoration: none;
+      border-bottom: 1px solid rgba(23, 23, 21, 0.25);
+      padding-bottom: 1px;
+      transition: opacity 0.2s ease, border-color 0.2s ease;
     }
 
     .press-link:hover {
-      opacity: 0.65;
-    }
-
-    .press-outlet {
-      display: block;
-      font-family: "DM Mono", monospace;
-      font-size: 11px;
-      letter-spacing: 0.1em;
-      text-transform: uppercase;
-      color: #7a7a74;
-      margin-bottom: 4px;
+      opacity: 0.6;
+      border-bottom-color: #171715;
     }
 
     .press-title {
-      font-family: "Manrope", sans-serif;
-      font-size: 16px;
-      font-weight: 400;
-      line-height: 1.5;
-      color: #171715;
+      font-style: italic;
+    }
+
+    .press-meta {
+      color: #6b6b66;
     }
 
     @media (max-width: 680px) {
@@ -89,12 +96,9 @@
       }
 
       .press-item {
-        grid-template-columns: 48px 1fr;
-        gap: 12px;
-      }
-
-      .press-title {
-        font-size: 15px;
+        grid-template-columns: 46px 1fr;
+        gap: 10px;
+        font-size: 14px;
       }
     }
   </style>
@@ -105,7 +109,16 @@
     <a class="brand" href="index.html" aria-label="OMS Rocha - Home">OMS ROCHA</a>
     <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="primary-nav" aria-label="Open menu"><span></span><span></span></button>
     <nav id="primary-nav" class="primary-nav" aria-label="Primary navigation">
-      <a href="work.html" data-en="Work" data-es="Obra">Work</a>
+      <div class="nav-dropdown">
+        <button type="button" class="nav-dropdown-trigger" aria-expanded="false" data-en="Work" data-es="Obra">Work</button>
+        <ul class="nav-dropdown-menu" aria-label="Work titles">
+          <li><a href="mural-series.html">Mural Series</a></li>
+          <li><a href="besser-commission.html">Besser Commission</a></li>
+          <li><a href="portada-1.html">Portada I</a></li>
+          <li><a href="portada-3.html">Portada III</a></li>
+          <li><a href="untitled-study.html">Untitled Study</a></li>
+        </ul>
+      </div>
       <div class="nav-dropdown">
         <button type="button" class="nav-dropdown-trigger" aria-expanded="false" data-en="Collabs" data-es="Colaboraciones">Collabs</button>
         <ul class="nav-dropdown-menu" aria-label="Collaborations">
@@ -132,23 +145,127 @@
   <main class="press-container">
     <h1 class="press-page-title" data-en="Press &amp; Selected Features" data-es="Prensa y Publicaciones">Press &amp; Selected Features</h1>
 
-    <ul class="press-list">
-      <li class="press-item">
-        <span class="press-year">2026</span>
-        <a class="press-link" href="https://westminster.ac.uk" target="_blank" rel="noopener noreferrer">
-          <span class="press-outlet">University of Westminster · London, UK</span>
-          <span class="press-title">University of Westminster hosts 48-hour film challenge to explore migration through power of storytelling ↗</span>
-        </a>
-      </li>
+    <section class="press-section" aria-labelledby="magazines-heading">
+      <h2 id="magazines-heading" class="press-section-heading" data-en="Press, Universities &amp; Magazine Features" data-es="Prensa, Universidades y Revistas">Press, Universities &amp; Magazine Features</h2>
+      <ul class="press-list">
+        <li class="press-item">
+          <span class="press-year">2026</span>
+          <span>
+            <a class="press-link" href="https://www.westminster.ac.uk/news/university-of-westminster-hosts-48-hour-film-challenge-to-explore-migration-through-power-of-storytelling" target="_blank" rel="noopener noreferrer">University of Westminster — 48-Hour Migration Film Challenge with Cine Latino ↗</a>
+            <span class="press-meta"> · London, United Kingdom</span>
+          </span>
+        </li>
+        <li class="press-item">
+          <span class="press-year">2026</span>
+          <span>
+            <a class="press-link" href="https://kensingtonandchelseareview.com/2026/05/22/the-art-of-twelve-at-luna-omakase/" target="_blank" rel="noopener noreferrer">Kensington &amp; Chelsea Review — <span class="press-title">The Art of Twelve at LUNA Omakase</span> ↗</a>
+            <span class="press-meta"> · London, United Kingdom</span>
+          </span>
+        </li>
+        <li class="press-item">
+          <span class="press-year">2026</span>
+          <span>
+            <a class="press-link" href="https://instagram.com" target="_blank" rel="noopener noreferrer">FreimTV — Interview on <span class="press-title">Testigo Ígneo</span> at Casa Camelia Galería ↗</a>
+            <span class="press-meta"> · Mexico City, Mexico</span>
+          </span>
+        </li>
+        <li class="press-item">
+          <span class="press-year">2025</span>
+          <span>
+            <a class="press-link" href="https://tempusmagazine.co.uk" target="_blank" rel="noopener noreferrer">Tempus Magazine — <span class="press-title">The Art of Twelve</span> &amp; Luna Gold Premiere Auction ↗</a>
+            <span class="press-meta"> · London, United Kingdom</span>
+          </span>
+        </li>
+        <li class="press-item">
+          <span class="press-year">2025</span>
+          <span>
+            <a class="press-link" href="https://luxuriate.life" target="_blank" rel="noopener noreferrer">Luxuriate Life — Luna Omakase Feature ↗</a>
+            <span class="press-meta"> · London, United Kingdom</span>
+          </span>
+        </li>
+        <li class="press-item">
+          <span class="press-year">2025</span>
+          <span>
+            <a class="press-link" href="https://wharf-life.com" target="_blank" rel="noopener noreferrer">Wharf Life — Luna Omakase Review &amp; Archive ↗</a>
+            <span class="press-meta"> · London, United Kingdom</span>
+          </span>
+        </li>
+      </ul>
+    </section>
 
-      <li class="press-item">
-        <span class="press-year">2025</span>
-        <a class="press-link" href="https://vinicoladistinto.com" target="_blank" rel="noopener noreferrer">
-          <span class="press-outlet">Distinto Vinícola Mexicana · Baja California, Mexico</span>
-          <span class="press-title">Intérprete Nebbiolo 2023 — Artist Edition featuring OMS Rocha ↗</span>
-        </a>
-      </li>
-    </ul>
+    <section class="press-section" aria-labelledby="curatorial-heading">
+      <h2 id="curatorial-heading" class="press-section-heading" data-en="Galleries &amp; Curatorial Publications" data-es="Galerías y Publicaciones Curatoriales">Galleries &amp; Curatorial Publications</h2>
+      <ul class="press-list">
+        <li class="press-item">
+          <span class="press-year">2025</span>
+          <span>
+            <a class="press-link" href="https://plukugalerie.com/" target="_blank" rel="noopener noreferrer">Pluku Galerie — <span class="press-title">The Circle Practice: First Gesture</span> Exhibition Feature &amp; Bio ↗</a>
+            <span class="press-meta"> · Prague, Czech Republic</span>
+          </span>
+        </li>
+        <li class="press-item">
+          <span class="press-year">2025</span>
+          <span>
+            <a class="press-link" href="https://plukugalerie.com/pdf/curatorial_text_oms.pdf" target="_blank" rel="noopener noreferrer">Pluku Galerie — Curatorial Text PDF (<span class="press-title">The Circle Practice: First Gesture</span>) ↗</a>
+            <span class="press-meta"> · Prague, Czech Republic</span>
+          </span>
+        </li>
+      </ul>
+    </section>
+
+    <section class="press-section" aria-labelledby="editions-heading">
+      <h2 id="editions-heading" class="press-section-heading" data-en="Collaborations &amp; Special Editions" data-es="Colaboraciones y Ediciones Especiales">Collaborations &amp; Special Editions</h2>
+      <ul class="press-list">
+        <li class="press-item">
+          <span class="press-year">2025</span>
+          <span>
+            <a class="press-link" href="https://vinicoladistinto.com/nebbiolo-interprete" target="_blank" rel="noopener noreferrer">Distinto Vinícola — <span class="press-title">Intérprete Nebbiolo 2023</span> Label &amp; Artist Bio ↗</a>
+            <span class="press-meta"> · Baja California, Mexico</span>
+          </span>
+        </li>
+        <li class="press-item">
+          <span class="press-year">2025</span>
+          <span>
+            <a class="press-link" href="https://vinicoladistinto.com/boutique-online" target="_blank" rel="noopener noreferrer">Distinto Vinícola — Limited Edition Print by OMS Rocha ↗</a>
+            <span class="press-meta"> · Boutique Online</span>
+          </span>
+        </li>
+        <li class="press-item">
+          <span class="press-year">2024</span>
+          <span>
+            <a class="press-link" href="https://thesleffgroup.com" target="_blank" rel="noopener noreferrer">Thesleff Group — LUNA Omakase Permanent Installation ↗</a>
+            <span class="press-meta"> · London, United Kingdom</span>
+          </span>
+        </li>
+        <li class="press-item">
+          <span class="press-year">2024</span>
+          <span>
+            <a class="press-link" href="https://elenapuchkina.com" target="_blank" rel="noopener noreferrer">Elena Puchkina — Luna Omakase Brand Identity Case Study ↗</a>
+            <span class="press-meta"> · London, United Kingdom</span>
+          </span>
+        </li>
+        <li class="press-item">
+          <span class="press-year">2024</span>
+          <span>
+            <a class="press-link" href="https://opentable.co.uk" target="_blank" rel="noopener noreferrer">OpenTable — Luna Omakase London Listing ↗</a>
+            <span class="press-meta"> · London, United Kingdom</span>
+          </span>
+        </li>
+      </ul>
+    </section>
+
+    <section class="press-section" aria-labelledby="murals-heading">
+      <h2 id="murals-heading" class="press-section-heading" data-en="Street Art &amp; Public Murals" data-es="Arte Urbano y Murales Públicos">Street Art &amp; Public Murals</h2>
+      <ul class="press-list">
+        <li class="press-item">
+          <span class="press-year">2024</span>
+          <span>
+            <a class="press-link" href="https://streetartcities.com/markers/2cbabb84-95bd-4a2c-bbb5-f9df5d677b90" target="_blank" rel="noopener noreferrer">Street Art Cities — London Public Mural Marker ↗</a>
+            <span class="press-meta"> · London, United Kingdom</span>
+          </span>
+        </li>
+      </ul>
+    </section>
   </main>
 
   <script>
