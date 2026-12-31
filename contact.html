@@ -1,3 +1,334 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#fff"><title>Contact — OMS Rocha</title><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet"><link rel="stylesheet" href="styles.css?v=2">
-<script src="script.js" defer></script></head><body><header class="site-header"><a class="brand" href="index.html" aria-label="OMS Rocha — Home"><span class="brand-wordmark">OMS ROCHA</span></a><button class="menu-toggle" type="button" aria-expanded="false" aria-controls="primary-nav" aria-label="Open menu"><span></span><span></span></button><nav id="primary-nav" class="primary-nav" aria-label="Primary navigation"><a href="work.html" data-en="Work" data-es="Obra">Work</a><a href="collabs.html" data-en="Collabs" data-es="Colaboraciones">Collabs</a><a href="about.html" data-en="About" data-es="Sobre mí">About</a><a href="cv.html">CV</a><a href="contact.html" data-en="Contact" data-es="Contacto">Contact</a></nav><div class="language-switch" aria-label="Language"><button type="button" class="language-button is-active" data-language="en" aria-pressed="true">EN</button><span aria-hidden="true">/</span><button type="button" class="language-button" data-language="es" aria-pressed="false">ES</button></div></header><main class="page-main contact-page"><p class="eyebrow">05 / <span data-en="SAY HELLO" data-es="HABLEMOS">SAY HELLO</span></p><h1 data-en="Have something<br>in mind?" data-es="¿Tienes algo<br>en mente?">Have something<br>in mind?</h1><p class="page-intro" data-en="Add your preferred email and social links here." data-es="Añade aquí tu correo y enlaces a redes sociales.">Add your preferred email and social links here.</p><p class="eyebrow" data-en="CONTACT DETAILS TO BE ADDED" data-es="DATOS DE CONTACTO PENDIENTES">CONTACT DETAILS TO BE ADDED</p></main></body></html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#ffffff">
+  <meta name="description" content="OMS Rocha — Contact & Inquiries.">
+  <title>Contact — OMS Rocha</title>
+  <link rel="preconnect" href="https://googleapis.com">
+  <link rel="preconnect" href="https://gstatic.com" crossorigin>
+  <link href="https://googleapis.com" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css?v=12">
+  <style>
+    .contact-container {
+      max-width: 720px;
+      margin: 130px auto 110px;
+      padding: 0 28px;
+      box-sizing: border-box;
+    }
+
+    .contact-page-title {
+      font-family: "DM Mono", monospace;
+      font-size: 12px;
+      font-weight: 500;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: #6b6b66;
+      margin: 0 0 42px;
+    }
+
+    .contact-form {
+      display: flex;
+      flex-direction: column;
+      gap: 28px;
+    }
+
+    .form-group {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .form-label {
+      font-family: "DM Mono", monospace;
+      font-size: 11px;
+      font-weight: 500;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: #171715;
+    }
+
+    /* Kaikai Kiki style category radio options */
+    .category-options {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 16px 28px;
+      padding-top: 4px;
+    }
+
+    .category-option {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-family: "Manrope", sans-serif;
+      font-size: 14px;
+      color: #171715;
+      cursor: pointer;
+    }
+
+    .category-option input[type="radio"] {
+      accent-color: #171715;
+      width: 15px;
+      height: 15px;
+      margin: 0;
+      cursor: pointer;
+    }
+
+    .form-input,
+    .form-textarea {
+      width: 100%;
+      font-family: "Manrope", sans-serif;
+      font-size: 15px;
+      color: #171715;
+      background: transparent;
+      border: 0;
+      border-bottom: 1px solid rgba(23, 23, 21, 0.25);
+      border-radius: 0;
+      padding: 10px 0;
+      outline: none;
+      transition: border-color 0.2s ease;
+      box-sizing: border-box;
+    }
+
+    .form-input:focus,
+    .form-textarea:focus {
+      border-bottom-color: #171715;
+    }
+
+    .form-textarea {
+      min-height: 130px;
+      resize: vertical;
+      line-height: 1.6;
+    }
+
+    .form-submit-row {
+      padding-top: 8px;
+    }
+
+    .form-submit {
+      font-family: "DM Mono", monospace;
+      font-size: 12px;
+      font-weight: 500;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: #ffffff;
+      background: #171715;
+      border: 1px solid #171715;
+      padding: 14px 36px;
+      cursor: pointer;
+      transition: background 0.2s ease, color 0.2s ease;
+    }
+
+    .form-submit:hover {
+      background: #ffffff;
+      color: #171715;
+    }
+
+    /* Direct Email & Telephone footer section */
+    .contact-direct {
+      margin-top: 68px;
+      padding-top: 32px;
+      border-top: 1px solid rgba(23, 23, 21, 0.12);
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 24px;
+    }
+
+    .contact-direct-item {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .contact-direct-label {
+      font-family: "DM Mono", monospace;
+      font-size: 11px;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: #7a7a74;
+    }
+
+    .contact-direct-link {
+      font-family: "Manrope", sans-serif;
+      font-size: 15px;
+      color: #171715;
+      text-decoration: none;
+      border-bottom: 1px solid rgba(23, 23, 21, 0.25);
+      align-self: flex-start;
+      padding-bottom: 2px;
+    }
+
+    .contact-direct-link:hover {
+      opacity: 0.65;
+    }
+
+    @media (max-width: 680px) {
+      .contact-container {
+        margin: 100px auto 80px;
+        padding: 0 20px;
+      }
+
+      .contact-direct {
+        grid-template-columns: 1fr;
+        gap: 20px;
+      }
+    }
+  </style>
+  <script src="script.js" defer></script>
+</head>
+<body class="contact-page">
+  <header class="site-header">
+    <a class="brand" href="index.html" aria-label="OMS Rocha - Home">OMS ROCHA</a>
+    <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="primary-nav" aria-label="Open menu"><span></span><span></span></button>
+    <nav id="primary-nav" class="primary-nav" aria-label="Primary navigation">
+      <div class="nav-dropdown">
+        <button type="button" class="nav-dropdown-trigger" aria-expanded="false" data-en="Work" data-es="Obra">Work</button>
+        <ul class="nav-dropdown-menu" aria-label="Work categories">
+          <li><a href="gold-portals.html" data-en="Gold Portals" data-es="Portales de Oro">Gold Portals</a></li>
+          <li><a href="neon-portals.html" data-en="Neon Portals" data-es="Portales de Neón">Neon Portals</a></li>
+          <li><a href="sculpture.html" data-en="Sculpture" data-es="Escultura">Sculpture</a></li>
+          <li><a href="commissions.html" data-en="Commissions" data-es="Comisiones">Commissions</a></li>
+        </ul>
+      </div>
+      <div class="nav-dropdown">
+        <button type="button" class="nav-dropdown-trigger" aria-expanded="false" data-en="Collabs" data-es="Colaboraciones">Collabs</button>
+        <ul class="nav-dropdown-menu" aria-label="Collaborations">
+          <li><a href="distinto-vinicola.html">Distinto</a></li>
+        </ul>
+      </div>
+      <div class="nav-dropdown">
+        <button type="button" class="nav-dropdown-trigger" aria-expanded="false" data-en="About" data-es="Sobre mí">About</button>
+        <ul class="nav-dropdown-menu" aria-label="About sections">
+          <li><a href="about.html" data-en="Bio" data-es="Biografía">Bio</a></li>
+          <li><a href="press.html" data-en="Press" data-es="Prensa">Press</a></li>
+        </ul>
+      </div>
+      <a href="cv.html">CV</a>
+      <a href="contact.html" aria-current="page" data-en="Contact" data-es="Contacto">Contact</a>
+    </nav>
+    <div class="language-switch" aria-label="Language">
+      <button type="button" class="language-button is-active" data-language="en" aria-pressed="true">EN</button>
+      <span aria-hidden="true">/</span>
+      <button type="button" class="language-button" data-language="es" aria-pressed="false">ES</button>
+    </div>
+  </header>
+
+  <main class="contact-container">
+    <h1 class="contact-page-title" data-en="Contact" data-es="Contacto">Contact</h1>
+
+    <form class="contact-form" id="contact-form">
+      <div class="form-group">
+        <span class="form-label" data-en="Category" data-es="Categoría">Category</span>
+        <div class="category-options" role="radiogroup" aria-label="Inquiry Category">
+          <label class="category-option">
+            <input type="radio" name="category" value="General Inquiries" checked>
+            <span data-en="General Inquiries" data-es="Consultas Generales">General Inquiries</span>
+          </label>
+          <label class="category-option">
+            <input type="radio" name="category" value="Commissions & Corporate">
+            <span data-en="Commissions &amp; Corporate" data-es="Comisiones y Proyectos Corporativos">Commissions &amp; Corporate</span>
+          </label>
+          <label class="category-option">
+            <input type="radio" name="category" value="Media & Press">
+            <span data-en="Media &amp; Press" data-es="Medios y Prensa">Media &amp; Press</span>
+          </label>
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label class="form-label" for="contact-name" data-en="Name" data-es="Nombre">Name</label>
+        <input class="form-input" id="contact-name" name="name" type="text" required placeholder="Your name">
+      </div>
+
+      <div class="form-group">
+        <label class="form-label" for="contact-phone" data-en="Telephone Number" data-es="Teléfono">Telephone Number</label>
+        <input class="form-input" id="contact-phone" name="phone" type="tel" placeholder="+44 ...">
+      </div>
+
+      <div class="form-group">
+        <label class="form-label" for="contact-email" data-en="E-mail" data-es="Correo Electrónico">E-mail</label>
+        <input class="form-input" id="contact-email" name="email" type="email" required placeholder="name@example.com">
+      </div>
+
+      <div class="form-group">
+        <label class="form-label" for="contact-details" data-en="Inquiry Details" data-es="Detalles de la Consulta">Inquiry Details</label>
+        <textarea class="form-textarea" id="contact-details" name="details" required placeholder="Tell us about your project, exhibition, or inquiry..."></textarea>
+      </div>
+
+      <div class="form-submit-row">
+        <button class="form-submit" type="submit" data-en="Send" data-es="Enviar">Send</button>
+      </div>
+    </form>
+
+    <!-- Direct Email & Telephone at the bottom -->
+    <section class="contact-direct" aria-label="Direct contact information">
+      <div class="contact-direct-item">
+        <span class="contact-direct-label" data-en="E-mail" data-es="Correo Electrónico">E-mail</span>
+        <a class="contact-direct-link" href="mailto:omsrocha@gmail.com">omsrocha@gmail.com</a>
+      </div>
+      <div class="contact-direct-item">
+        <span class="contact-direct-label" data-en="Telephone" data-es="Teléfono">Telephone</span>
+        <a class="contact-direct-link" href="tel:+440000000000">+44 0000 000000</a>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    (() => {
+      const ARTIST_EMAIL = 'omsrocha@gmail.com';
+
+      const form = document.getElementById('contact-form');
+      if (form) {
+        form.addEventListener('submit', (e) => {
+          e.preventDefault();
+          const category = form.querySelector('input[name="category"]:checked')?.value || 'General Inquiries';
+          const name = document.getElementById('contact-name').value.trim();
+          const phone = document.getElementById('contact-phone').value.trim();
+          const email = document.getElementById('contact-email').value.trim();
+          const details = document.getElementById('contact-details').value.trim();
+
+          const subject = encodeURIComponent(`[OMS Rocha · ${category}] ${name}`);
+          const body = encodeURIComponent(
+            `Category: ${category}\n` +
+            `Name: ${name}\n` +
+            `Telephone: ${phone || 'Not provided'}\n` +
+            `E-mail: ${email}\n\n` +
+            `Inquiry Details:\n${details}`
+          );
+
+          window.location.href = `mailto:${ARTIST_EMAIL}?subject=${subject}&body=${body}`;
+        });
+      }
+
+      const dropdowns = document.querySelectorAll('.nav-dropdown');
+      dropdowns.forEach((dropdown) => {
+        const trigger = dropdown.querySelector('.nav-dropdown-trigger');
+        if (!trigger) return;
+        trigger.addEventListener('click', (e) => {
+          e.stopPropagation();
+          dropdowns.forEach((other) => {
+            if (other !== dropdown) {
+              other.classList.remove('is-open');
+              const otherTrigger = other.querySelector('.nav-dropdown-trigger');
+              if (otherTrigger) otherTrigger.setAttribute('aria-expanded', 'false');
+            }
+          });
+          const isOpen = dropdown.classList.toggle('is-open');
+          trigger.setAttribute('aria-expanded', String(isOpen));
+        });
+      });
+
+      document.addEventListener('click', (e) => {
+        dropdowns.forEach((dropdown) => {
+          if (!dropdown.contains(e.target)) {
+            dropdown.classList.remove('is-open');
+            const trigger = dropdown.querySelector('.nav-dropdown-trigger');
+            if (trigger) trigger.setAttribute('aria-expanded', 'false');
+          }
+        });
+      });
+    })();
+  </script>
+</body>
+</html>
