@@ -1,0 +1,185 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#ffffff">
+  <meta name="description" content="OMS Rocha — Press, Interviews & Selected Web Features.">
+  <title>Press — OMS Rocha</title>
+  <link rel="preconnect" href="https://googleapis.com">
+  <link rel="preconnect" href="https://gstatic.com" crossorigin>
+  <link href="https://googleapis.com" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css?v=10">
+  <style>
+    .press-container {
+      max-width: 780px;
+      margin: 130px auto 110px;
+      padding: 0 28px;
+    }
+
+    .press-page-title {
+      font-family: "DM Mono", monospace;
+      font-size: 12px;
+      font-weight: 500;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: #6b6b66;
+      margin: 0 0 42px;
+    }
+
+    .press-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .press-item {
+      display: grid;
+      grid-template-columns: 56px 1fr;
+      gap: 16px;
+      align-items: baseline;
+      padding: 20px 0;
+      border-top: 1px solid #e5e5e0;
+    }
+
+    .press-item:last-child {
+      border-bottom: 1px solid #e5e5e0;
+    }
+
+    .press-year {
+      font-family: "DM Mono", monospace;
+      font-size: 13px;
+      color: #7a7a74;
+    }
+
+    .press-link {
+      display: block;
+      text-decoration: none;
+      color: #171715;
+    }
+
+    .press-link:hover {
+      opacity: 0.65;
+    }
+
+    .press-outlet {
+      display: block;
+      font-family: "DM Mono", monospace;
+      font-size: 11px;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: #7a7a74;
+      margin-bottom: 4px;
+    }
+
+    .press-title {
+      font-family: "Manrope", sans-serif;
+      font-size: 16px;
+      font-weight: 400;
+      line-height: 1.5;
+      color: #171715;
+    }
+
+    @media (max-width: 680px) {
+      .press-container {
+        margin: 100px auto 80px;
+        padding: 0 20px;
+      }
+
+      .press-item {
+        grid-template-columns: 48px 1fr;
+        gap: 12px;
+      }
+
+      .press-title {
+        font-size: 15px;
+      }
+    }
+  </style>
+  <script src="script.js" defer></script>
+</head>
+<body class="press-page">
+  <header class="site-header">
+    <a class="brand" href="index.html" aria-label="OMS Rocha - Home">OMS ROCHA</a>
+    <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="primary-nav" aria-label="Open menu"><span></span><span></span></button>
+    <nav id="primary-nav" class="primary-nav" aria-label="Primary navigation">
+      <a href="work.html" data-en="Work" data-es="Obra">Work</a>
+      <div class="nav-dropdown">
+        <button type="button" class="nav-dropdown-trigger" aria-expanded="false" data-en="Collabs" data-es="Colaboraciones">Collabs</button>
+        <ul class="nav-dropdown-menu" aria-label="Collaborations">
+          <li><a href="distinto-vinicola.html">Distinto</a></li>
+        </ul>
+      </div>
+      <div class="nav-dropdown">
+        <button type="button" class="nav-dropdown-trigger" aria-expanded="false" data-en="About" data-es="Sobre mí">About</button>
+        <ul class="nav-dropdown-menu" aria-label="About sections">
+          <li><a href="about.html" data-en="Bio" data-es="Biografía">Bio</a></li>
+          <li><a href="press.html" aria-current="page" data-en="Press" data-es="Prensa">Press</a></li>
+        </ul>
+      </div>
+      <a href="cv.html">CV</a>
+      <a href="contact.html" data-en="Contact" data-es="Contacto">Contact</a>
+    </nav>
+    <div class="language-switch" aria-label="Language">
+      <button type="button" class="language-button is-active" data-language="en" aria-pressed="true">EN</button>
+      <span aria-hidden="true">/</span>
+      <button type="button" class="language-button" data-language="es" aria-pressed="false">ES</button>
+    </div>
+  </header>
+
+  <main class="press-container">
+    <h1 class="press-page-title" data-en="Press &amp; Selected Features" data-es="Prensa y Publicaciones">Press &amp; Selected Features</h1>
+
+    <ul class="press-list">
+      <li class="press-item">
+        <span class="press-year">2026</span>
+        <a class="press-link" href="https://westminster.ac.uk" target="_blank" rel="noopener noreferrer">
+          <span class="press-outlet">University of Westminster · London, UK</span>
+          <span class="press-title">University of Westminster hosts 48-hour film challenge to explore migration through power of storytelling ↗</span>
+        </a>
+      </li>
+
+      <li class="press-item">
+        <span class="press-year">2025</span>
+        <a class="press-link" href="https://vinicoladistinto.com" target="_blank" rel="noopener noreferrer">
+          <span class="press-outlet">Distinto Vinícola Mexicana · Baja California, Mexico</span>
+          <span class="press-title">Intérprete Nebbiolo 2023 — Artist Edition featuring OMS Rocha ↗</span>
+        </a>
+      </li>
+    </ul>
+  </main>
+
+  <script>
+    (() => {
+      const dropdowns = document.querySelectorAll('.nav-dropdown');
+      dropdowns.forEach((dropdown) => {
+        const trigger = dropdown.querySelector('.nav-dropdown-trigger');
+        if (!trigger) return;
+        trigger.addEventListener('click', (e) => {
+          e.stopPropagation();
+          dropdowns.forEach((other) => {
+            if (other !== dropdown) {
+              other.classList.remove('is-open');
+              const otherTrigger = other.querySelector('.nav-dropdown-trigger');
+              if (otherTrigger) otherTrigger.setAttribute('aria-expanded', 'false');
+            }
+          });
+          const isOpen = dropdown.classList.toggle('is-open');
+          trigger.setAttribute('aria-expanded', String(isOpen));
+        });
+      });
+      document.addEventListener('click', (e) => {
+        dropdowns.forEach((dropdown) => {
+          if (!dropdown.contains(e.target)) {
+            dropdown.classList.remove('is-open');
+            const trigger = dropdown.querySelector('.nav-dropdown-trigger');
+            if (trigger) trigger.setAttribute('aria-expanded', 'false');
+          }
+        });
+      });
+    })();
+  </script>
+</body>
+</html>
