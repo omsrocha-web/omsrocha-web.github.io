@@ -6,9 +6,6 @@
   <meta name="theme-color" content="#ffffff">
   <meta name="description" content="OMS Rocha — Contact & Inquiries.">
   <title>Contact — OMS Rocha</title>
-  <link rel="preconnect" href="https://googleapis.com">
-  <link rel="preconnect" href="https://gstatic.com" crossorigin>
-  <link href="https://googleapis.com" rel="stylesheet">
   <link rel="stylesheet" href="styles.css?v=12">
   <style>
     .contact-container {
@@ -185,6 +182,7 @@
     }
   </style>
   <script src="script.js" defer></script>
+  6d6db1db-0198-46b7-bb2e-1b2a588b1bdf
 </head>
 <body class="contact-page">
   <header class="site-header">
@@ -226,10 +224,9 @@
   <main class="contact-container">
     <h1 class="contact-page-title" data-en="Contact" data-es="Contacto">Contact</h1>
 
-    <form class="contact-form" id="contact-form" action="https://formsubmit.co" method="POST">
-      <input type="text" name="_honey" style="display:none" tabindex="-1" autocomplete="off">
-      <input type="hidden" name="_captcha" value="false">
-      <input type="hidden" name="_template" value="table">
+    <form class="contact-form" id="contact-form">
+      <input type="hidden" name="access_key" value="PASTE_YOUR_WEB3FORMS_KEY_HERE">
+      <input type="checkbox" name="botcheck" style="display:none" tabindex="-1" autocomplete="off">
 
       <div class="form-group">
         <span class="form-label" data-en="Category" data-es="Categoría">Category</span>
@@ -262,7 +259,7 @@
 
       <div class="form-group">
         <label class="form-label" for="contact-details" data-en="Inquiry Details" data-es="Detalles de la Consulta">Inquiry Details</label>
-        <textarea class="form-textarea" id="contact-details" name="details" required placeholder="Tell us about your project, exhibition, or inquiry..."></textarea>
+        <textarea class="form-textarea" id="contact-details" name="message" required placeholder="Tell us about your project, exhibition, or inquiry..."></textarea>
       </div>
 
       <div class="form-actions">
@@ -290,37 +287,27 @@
           statusEl.textContent = isEs ? 'Enviando mensaje...' : 'Sending message...';
 
           const formData = new FormData(form);
-          const payload = {
-            _subject: `OMS Rocha Inquiry — ${formData.get('category') || 'General'} (${formData.get('name') || ''})`,
-            _captcha: 'false',
-            _template: 'table',
-            Category: formData.get('category'),
-            Name: formData.get('name'),
-            Telephone: formData.get('phone') || 'Not provided',
-            Email: formData.get('email'),
-            Message: formData.get('details')
-          };
+          formData.append('subject', `OMS Rocha Inquiry — ${formData.get('category') || 'General'} (${formData.get('name') || ''})`);
 
           try {
-            const response = await fetch('https://formsubmit.co', {
+            const response = await fetch('https://web3forms.com', {
               method: 'POST',
-              headers: {
-                'Content-Type': 'application/json',
-                'Accept': 'application/json'
-              },
-              body: JSON.stringify(payload)
+              body: formData
             });
+            const data = await response.json();
 
-            if (response.ok) {
+            if (data.success) {
               statusEl.textContent = isEs
                 ? 'Mensaje enviado correctamente. Gracias por contactar.'
                 : 'Message sent successfully. Thank you for reaching out.';
               form.reset();
             } else {
-              form.submit();
+              throw new Error(data.message || 'Submission failed');
             }
           } catch (err) {
-            form.submit();
+            statusEl.textContent = isEs
+              ? 'No se pudo enviar el mensaje. Por favor intenta de nuevo o escribe por WhatsApp.'
+              : 'Could not send message right now. Please try again or reach out via WhatsApp.';
           } finally {
             submitBtn.disabled = false;
           }
