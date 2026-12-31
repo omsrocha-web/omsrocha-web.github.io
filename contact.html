@@ -74,6 +74,15 @@
       cursor: pointer;
     }
 
+    /* Country code selector + telephone input row */
+    .phone-row {
+      display: grid;
+      grid-template-columns: 190px 1fr;
+      gap: 16px;
+      align-items: end;
+    }
+
+    .form-select,
     .form-input,
     .form-textarea {
       width: 100%;
@@ -90,6 +99,19 @@
       box-sizing: border-box;
     }
 
+    .form-select {
+      font-family: "DM Mono", monospace;
+      font-size: 13px;
+      cursor: pointer;
+      appearance: none;
+      -webkit-appearance: none;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://w3.org' width='10' height='6' viewBox='0 0 10 6'%3E%3Cpath d='M1 1l4 4 4-4' stroke='%23171715' stroke-width='1.2' fill='none'/%3E%3C/svg%3E");
+      background-repeat: no-repeat;
+      background-position: right 4px center;
+      padding-right: 20px;
+    }
+
+    .form-select:focus,
     .form-input:focus,
     .form-textarea:focus {
       border-bottom-color: #171715;
@@ -161,6 +183,11 @@
       .contact-container {
         margin: 100px auto 80px;
         padding: 0 20px;
+      }
+
+      .phone-row {
+        grid-template-columns: 155px 1fr;
+        gap: 12px;
       }
 
       .form-submit,
@@ -239,7 +266,23 @@
 
       <div class="form-group">
         <label class="form-label" for="contact-phone" data-en="Telephone Number" data-es="Teléfono">Telephone Number</label>
-        <input class="form-input" id="contact-phone" name="phone" type="tel" placeholder="+44 ...">
+        <div class="phone-row">
+          <select class="form-select" id="contact-country-code" name="country_code" aria-label="Country Area Code">
+            <option value="+44" selected>UK (+44)</option>
+            <option value="+52">Mexico (+52)</option>
+            <option value="+1">USA / Canada (+1)</option>
+            <option value="+33">France (+33)</option>
+            <option value="+49">Germany (+49)</option>
+            <option value="+420">Czech Rep. (+420)</option>
+            <option value="+31">Netherlands (+31)</option>
+            <option value="+381">Serbia (+381)</option>
+            <option value="+34">Spain (+34)</option>
+            <option value="+39">Italy (+39)</option>
+            <option value="+41">Switzerland (+41)</option>
+            <option value="+">Other (+)</option>
+          </select>
+          <input class="form-input" id="contact-phone" name="phone" type="tel" placeholder="7478 739607">
+        </div>
       </div>
 
       <div class="form-group">
