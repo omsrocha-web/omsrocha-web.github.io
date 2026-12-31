@@ -223,7 +223,7 @@
   <main class="contact-container">
     <h1 class="contact-page-title" data-en="Contact" data-es="Contacto">Contact</h1>
 
-    <form class="contact-form" id="contact-form">
+    <form class="contact-form" id="contact-form" action="https://web3forms.com" method="POST">
       <input type="hidden" name="access_key" value="6d6db1db-0198-46b7-bb2e-1b2a588b1bdf">
       <input type="checkbox" name="botcheck" style="display:none" tabindex="-1" autocomplete="off">
 
@@ -268,7 +268,7 @@
     </form>
 
     <section class="contact-whatsapp-section" aria-label="WhatsApp direct message">
-      <a class="whatsapp-button" href="https://wa.me." target="_blank" rel="noopener noreferrer" data-en="Message via WhatsApp ↗" data-es="Mensaje por WhatsApp ↗">Message via WhatsApp ↗</a>
+      <a class="whatsapp-button" href="https://wa.me" target="_blank" rel="noopener noreferrer" data-en="Message via WhatsApp ↗" data-es="Mensaje por WhatsApp ↗">Message via WhatsApp ↗</a>
     </section>
   </main>
 
@@ -291,11 +291,14 @@
           try {
             const response = await fetch('https://web3forms.com', {
               method: 'POST',
+              headers: {
+                'Accept': 'application/json'
+              },
               body: formData
             });
             const data = await response.json();
 
-            if (data.success) {
+            if (response.ok && data.success) {
               statusEl.textContent = isEs
                 ? 'Mensaje enviado correctamente. Gracias por contactar.'
                 : 'Message sent successfully. Thank you for reaching out.';
