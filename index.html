@@ -9,8 +9,8 @@
   <link rel="preconnect" href="https://googleapis.com">
   <link rel="preconnect" href="https://gstatic.com" crossorigin>
   <link href="https://googleapis.com" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=9">
-  <link rel="stylesheet" href="home.css?v=11">
+  <link rel="stylesheet" href="styles.css?v=10">
+  <link rel="stylesheet" href="home.css?v=12">
   <style>
     html, body.home-page {
       width: 100%;
@@ -128,12 +128,14 @@
       z-index: 120;
     }
 
-    body.home-page .nav-dropdown.is-open .nav-dropdown-menu,
-    body.home-page .nav-dropdown:hover .nav-dropdown-menu {
-      opacity: 1;
-      visibility: visible;
-      pointer-events: auto;
-      transform: translateY(0);
+    @media (min-width: 821px) {
+      body.home-page .nav-dropdown.is-open .nav-dropdown-menu,
+      body.home-page .nav-dropdown:hover .nav-dropdown-menu {
+        opacity: 1;
+        visibility: visible;
+        pointer-events: auto;
+        transform: translateY(0);
+      }
     }
 
     body.home-page .nav-dropdown-menu a {
@@ -280,17 +282,24 @@
         display: flex !important;
         flex-direction: column !important;
         align-items: flex-start !important;
+        width: 100% !important;
       }
 
-      html body.home-page .nav-dropdown.is-open .nav-dropdown-menu {
+      html body.home-page .nav-dropdown .nav-dropdown-menu {
         position: static !important;
-        display: flex !important;
+        top: auto !important;
+        left: auto !important;
+        display: none !important;
         opacity: 1 !important;
         visibility: visible !important;
         pointer-events: auto !important;
         transform: none !important;
         margin-top: 14px !important;
         padding-left: 14px !important;
+      }
+
+      html body.home-page .nav-dropdown.is-open .nav-dropdown-menu {
+        display: flex !important;
       }
     }
   </style>
