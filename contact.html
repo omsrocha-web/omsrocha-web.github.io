@@ -239,11 +239,12 @@
   <main class="contact-container">
     <h1 class="contact-page-title" data-en="Contact" data-es="Contacto">Contact</h1>
 
-   <form class="contact-form" action="https://web3forms.com" method="POST">
-      <input type="hidden" name="access_key" value="d91db0de-346a-4825-95db-263bedbc5593">
-      <input type="hidden" name="subject" value="New Inquiry — OMS Rocha Website">
-      <input type="hidden" name="redirect" value="https://github.io">
-      <input type="checkbox" name="botcheck" style="display:none" tabindex="-1" autocomplete="off">
+ <form class="contact-form" id="contact-form" method="POST">
+  <input type="hidden" name="access_key" value="d91db0de-346a-4825-95db-263bedbc5593">
+  <input type="hidden" name="subject" value="New Inquiry — OMS Rocha Website">
+  <input type="checkbox" name="botcheck" style="display:none" tabindex="-1" autocomplete="off">
+  <script>document.getElementById('contact-form').action = 'https://api.' + 'web3forms.com' + '/submit';</script>
+
 
       <div class="form-group">
         <span class="form-label" data-en="Category" data-es="Categoría">Category</span>
